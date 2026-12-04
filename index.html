@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consultório Digital | Dr. Genézio Albuquerque</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<style>
+:root{color-scheme:light;--n:#0A2540;--g:#5B6670;--l:#ECEFF2;--b:#C9CFD5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:#1B1F23;background:#fff}
+header{background:var(--n);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{height:38px}header b{font-size:14px;letter-spacing:1px}
+nav{display:flex;gap:4px;margin-left:auto}nav button{background:0;color:#C9CFD5;border:0;padding:8px 12px;font:inherit;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-color:#fff;font-weight:600}
+main{max-width:860px;margin:0 auto;padding:18px}h2{color:var(--n);margin:.2em 0 .6em}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--g);gap:4px;margin-bottom:10px}
+input,select,textarea{font:inherit;padding:10px;border:1px solid var(--b);border-radius:6px;color:#1B1F23;background:#fff}
+button{font:inherit;cursor:pointer}.pri{background:var(--n);color:#fff;border:0;border-radius:6px;padding:12px 22px;font-weight:600}
+.list{list-style:none;padding:0}.list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--b)}
+.sec{background:var(--l);border:1px solid var(--b);border-radius:6px;padding:7px 11px;margin-left:6px}
+.chk{display:flex;gap:20px;flex-wrap:wrap;margin:6px 0}.chk label{flex-direction:row;align-items:center;color:#1B1F23;font-size:15px}
+.aviso{background:var(--l);border-left:4px solid var(--n);padding:10px 12px;font-size:13px;color:var(--g)}
+.prev{max-height:90px;border:1px dashed var(--b);padding:4px;margin:6px 0;display:block;background:#fff}
+.ck2{flex-direction:row!important;align-items:center;color:#1B1F23!important;font-size:14px!important;margin:0 0 4px!important}a.sec{text-decoration:none;color:inherit;display:inline-block}h3{color:var(--n);margin:1.2em 0 .2em;font-size:15px}</style></head><body>
+<header><img src="logo-branca.png" alt="Dr. Genézio Albuquerque"><b>CONSULTÓRIO DIGITAL</b>
+<nav id="nav"><button data-t="doc">Documentos</button><button data-t="out">Outros documentos</button><button data-t="pac">Pacientes</button><button data-t="cfg">Configurações</button></nav></header>
+<main id="m"></main>
+<script>
+const K='consultorio1',D={nome:'Dr. Genézio Albuquerque',cro:'8687',uf:'PB',end:'Rua Maria José Costa de Albuquerque, S/N, Centro',cid:'Olivedos',fone:'(83) 99421-5341'};
+let S=JSON.parse(localStorage.getItem(K)||'{"p":[],"st":null,"ru":null}'),tab='doc';
+S.m=S.m||[];S.h=S.h||[];let G={};const save=()=>localStorage.setItem(K,JSON.stringify(S)),$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoje=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const br=d=>d?d.split('-').reverse().join('/'):'____/____/______';
+const idade=n=>{if(!n)return'';const a=new Date(n),h=new Date();let i=h.getFullYear()-a.getFullYear();if(h<new Date(h.getFullYear(),a.getMonth(),a.getDate()))i--;return i};
+function render(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));$('#m').innerHTML={doc:docTab,pac:pacTab,out:outTab,cfg:cfgTab}[tab]();bind[tab]()}
+document.querySelector('#nav').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;render()}};
+/* ---------- Pacientes ---------- */
+const pacTab=()=>`<h2>Pacientes</h2><form id="pf"><input type="hidden" name="id"><div class="g">
+<label>Nome completo<input name="nome" required></label><label>Nascimento<input type="date" name="nasc"></label>
+<label>Sexo<select name="sexo"><option value="">—</option><option>Feminino</option><option>Masculino</option></select></label>
+<label>Telefone / WhatsApp<input name="tel"></label><label>CPF<input name="cpf"></label><label>RG<input name="rg"></label><label>Órgão emissor<input name="org"></label><label>Endereço<input name="end"></label><label>Cidade<input name="cidade"></label><label>UF<input name="uf" maxlength="2"></label><label>CEP<input name="cep"></label><label>E-mail<input name="email"></label><label>Profissão<input name="prof"></label><label>Responsável legal<input name="resp"></label><label>RG do responsável<input name="rrg"></label><label>CPF do responsável<input name="rcpf"></label><label>Alergias<input name="alerg"></label></div>
+<button class="pri">Salvar paciente</button></form><ul class="list">${S.p.map(p=>`<li><span><b>${esc(p.nome)}</b> <small>${esc(p.tel||'')}</small></span><span><button class="sec" data-e="${p.id}">Editar</button><button class="sec" data-d="${p.id}">Excluir</button></span></li>`).join('')||'<li>Nenhum paciente cadastrado.</li>'}</ul>`;
+const bind={pac(){const f=$('#pf');f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));const i=S.p.findIndex(p=>p.id==v.id);if(i<0){v.id=Date.now().toString(36);S.p.push(v)}else S.p[i]=v;S.p.sort((a,b)=>a.nome.localeCompare(b.nome));save();render()};
+$('#m').onclick=e=>{const t=e.target;if(t.dataset.e){const p=S.p.find(x=>x.id==t.dataset.e);for(const k in p)if(f.elements[k])f.elements[k].value=p[k];scrollTo(0,0)}
+if(t.dataset.d&&confirm('Excluir este paciente?')){S.p=S.p.filter(x=>x.id!=t.dataset.d);save();render()}}},
+doc(){if(!$('#dt'))return;const t=()=>{$('#df').innerHTML=F[$('#dt').value];mb();dc()};$('#dt').onchange=t;t();$('#gen').onclick=gerar},
+out(){const h=$('#hp');if(h){h.onchange=hist;hist();const d=()=>$('#af').innerHTML=AF[$('#ad').value].h();$('#ad').onchange=d;d();$('#ag').onclick=auto}},
+cfg(){$('#fs').onchange=e=>up(e,'st');$('#fr').onchange=e=>up(e,'ru');$('#m').onclick=e=>{if(e.target.dataset.x){S[e.target.dataset.x]=null;save();render()}};
+$('#ex').onclick=()=>baixar(new Blob([JSON.stringify(S)],{type:'application/json'}),'backup-consultorio-'+hoje()+'.json');
+$('#im').onchange=e=>{const r=new FileReader();r.onload=()=>{try{S=JSON.parse(r.result);S.m=S.m||[];S.h=S.h||[];save();alert('Backup importado.');render()}catch{alert('Arquivo inválido.')}};r.readAsText(e.target.files[0])}}};
+/* ---------- Configurações ---------- */
+const cfgTab=()=>`<h2>Configurações</h2><div class="g"><div><b>Carimbo</b><br><input type="file" id="fs" accept="image/*">${S.st?`<img class="prev" src="${S.st}"><button class="sec" data-x="st">Remover</button>`:''}</div>
+<div><b>Rubrica</b><br><input type="file" id="fr" accept="image/*">${S.ru?`<img class="prev" src="${S.ru}"><button class="sec" data-x="ru">Remover</button>`:''}</div></div>
+<p class="aviso">Carimbo e rubrica ficam guardados somente neste navegador, neste aparelho. Imagem de assinatura não substitui assinatura manuscrita nem assinatura digital com certificado ICP-Brasil.</p>
+<h2>Backup</h2><p>Os dados ficam só neste aparelho. Exporte um backup com frequência.</p><button class="pri" id="ex">Exportar backup</button> <label style="display:inline-flex;margin-top:10px">Importar backup<input type="file" id="im" accept=".json"></label>`;
+function up(e,k){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,800/i.width);c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);S[k]=c.toDataURL('image/png');save();render()};i.src=r.result};r.readAsDataURL(f)}
+function mb(){const s=$('#md');if(!s)return;s.onchange=()=>{if(s.value!=='')$('#pr').value=S.m[s.value].t};
+$('#msv').onclick=()=>{const n=prompt('Nome do modelo:'),t=$('#pr').value;if(n&&t){S.m.push({n,t});save();render()}};
+$('#mdl').onclick=()=>{if(s.value!==''&&confirm('Excluir este modelo?')){S.m.splice(s.value,1);save();render()}}}
+const DOCS=[['Termos e contrato',[['Termos de consentimento por procedimento (geral, exodontia, implante, clareamento, restaurações, cirurgias menores)','termos_consentimento_por_procedimento'],['Contrato de prestação de serviços odontológicos','contrato_prestacao_servicos_odontologicos']]],
+['Orientações ao paciente',[['Pós-clareamento','orientacoes_pos_clareamento'],['Pós-exodontia','orientacoes_pos_exodontia'],['Pós-cirurgia oral','orientacoes_pos_cirurgia_oral'],['Pós-restaurações','orientacoes_pos_restauracoes'],['Pós-restaurações (sem anestesia)','orientacoes_pos_restauracoes_sem_anestesia']]],
+['Encaminhamento e prontuário',[['Encaminhamento completo (referência e contrarreferência)','encaminhamento_odontologico_completo'],['Prontuário clínico odontológico (7 páginas, com odontograma)','prontuario_clinico_odontologico'],['Folha avulsa de procedimentos realizados','folha_avulsa_procedimentos_realizados']]],
+['Solicitações (modelo completo para impressão)',[['Exames de imagem','solicitacao_exames_imagem'],['Exames de sangue','solicitacao_exames_sangue']]],
+['Material para pacientes',[['Folder de clareamento dental','folder_clareamento_dental']]]];
+const outTab0=()=>'<h2>Outros documentos</h2><p class="aviso">Modelos em PDF para imprimir ou preencher no tablet com a caneta (abra no aplicativo de anotações de PDF).</p>'+DOCS.map(([g,l])=>'<h3>'+g+'</h3><ul class="list">'+l.map(([t,f])=>'<li><span>'+t+'</span><span><a class="sec" href="docs/'+f+'.pdf" target="_blank" rel="noopener">Abrir</a><a class="sec" href="docs/'+f+'.pdf" download>Baixar</a></span></li>').join('')+'</ul>').join('')
++(S.p.length?'<h2>Histórico por paciente</h2><label>Paciente<select id="hp">'+S.p.map(p=>'<option value="'+p.id+'">'+esc(p.nome)+'</option>').join('')+'</select></label><ul class="list" id="hl"></ul>':'');
+const ME=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],FM={"t":[["pac",0,136.5,120.9],["pront",0,434,120.9],["rg",0,136.5,142.2],["cpf",0,434,142.2],["resp",0,136.5,163.4],["dd",0,110.6,704.1],["dm",0,191.3,704.1],["dy",0,269.6,704.1],["pac",1,136.5,120.9],["pront",1,434,120.9],["rg",1,136.5,142.2],["cpf",1,434,142.2],["resp",1,136.5,163.4],["dd",1,110.6,693.5],["dm",1,191.3,693.5],["dy",1,269.6,693.5],["pac",2,136.5,120.9],["pront",2,434,120.9],["rg",2,136.5,142.2],["cpf",2,434,142.2],["resp",2,136.5,163.4],["dd",2,110.6,670.9],["dm",2,191.3,670.9],["dy",2,269.6,670.9],["pac",3,136.5,120.9],["pront",3,434,120.9],["rg",3,136.5,142.2],["cpf",3,434,142.2],["resp",3,136.5,163.4],["dd",3,110.6,648.3],["dm",3,191.3,648.3],["dy",3,269.6,648.3],["pac",4,136.5,120.9],["pront",4,434,120.9],["rg",4,136.5,142.2],["cpf",4,434,142.2],["resp",4,136.5,163.4],["dd",4,110.6,625.7],["dm",4,191.3,625.7],["dy",4,269.6,625.7],["pac",5,136.5,120.9],["pront",5,434,120.9],["rg",5,136.5,142.2],["cpf",5,434,142.2],["resp",5,136.5,163.4],["dd",5,110.6,625.7],["dm",5,191.3,625.7],["dy",5,269.6,625.7]],"c":[["pac",0,71.5,139.7],["rg",0,71.3,160.1],["org",0,216.7,160.1],["cpf",0,308.6,160.1],["end",0,85.3,180.5],["cid",0,75.8,200.9],["uf",0,236.2,200.9],["cep",0,305.8,200.9],["idade",0,419.5,200.9],["rnome",0,71.5,239.9],["rrg",0,71.3,260.3],["rorg",0,216.7,260.3],["rcpf",0,308.6,260.3],["proc0",0,42,445.2],["proc1",0,42,462.8],["proc2",0,42,480.3],["proc3",0,42,497.9],["valor",0,480.3,530.7],["xavista",0,41.4,567.6],["xetapa",0,41.4,581.9],["xcartao",0,41.4,596.2],["parc",0,197.6,596.2],["vavista",0,232.3,567.6],["prazo",1,316.7,125.3],["xfsim",1,41.4,539.8],["xfnao",1,41.4,554.1],["dd",2,110.6,323.0],["dm",2,191.3,323.0],["dy",2,269.6,323.0]],"o":{"exo":[["pac",0,112,298.2],["data",0,424.2,298.2],["ret",1,217,317.7],["adic",1,219,344.7],["adic2",1,57,373.1],["adic3",1,57,401.4]],"cir":[["pac",0,112,298.2],["data",0,424.2,298.2],["ret",1,217,239.6],["adic",1,219,268.0],["adic2",1,57,296.4],["adic3",1,57,324.7]],"res":[["pac",0,112,283.8],["data",0,424.2,283.8],["ret",1,217,213.2],["adic",1,219,241.6],["adic2",1,57,269.9],["adic3",1,57,298.3]],"rsa":[["pac",0,112,283.8],["data",0,424.2,283.8],["ret",1,217,213.2],["adic",1,219,241.6],["adic2",1,57,269.9],["adic3",1,57,298.3]]}};
+FM.e=[["pac",0,83.3,144.5],["nasc",0,455.3,144.5],["tel",0,83.3,164.3],["dest",0,94.1,215.3],["cli",0,405.8,215.3],["contato",0,112.8,235.1],["med",0,147.4,313.1],["outro",0,376.9,313.1],["dente",0,112.8,365.5],["cid",0,73.6,578.1],["medic",0,392.8,615.0],["aler",0,346.6,640.5],["cond",0,401.7,666.0],["d1",0,415.8,163.2],["m1",0,437.1,163.2],["y1",0,460.4,163.2],["sp0",0,109.2,257.8],["sp1",0,172.9,257.8],["sp2",0,236.5,257.8],["sp3",0,297.0,257.8],["sp4",0,41.1,276.2],["sp5",0,117.4,276.2],["sp6",0,198.4,276.2],["sp7",0,330.2,276.2],["sp8",0,41.1,294.6],["sp9",0,216.4,294.6],["sp10",0,41.1,313.1],["sp11",0,335.9,313.1],["ex0",0,307.6,525.7],["ex1",0,365.7,525.7],["ex2",0,435.4,525.7],["ex3",0,307.6,544.1],["ex4",0,371.3,544.1],["ex5",0,464.4,544.1],["ex6",0,307.6,562.5],["ex7",0,352.1,562.5],["pr0",0,95.0,708.5],["pr1",0,141.4,708.5],["pr2",0,198.5,708.5],["so0",0,335.9,708.5],["so1",0,393.5,708.5],["so2",0,457.7,708.5],["cr",0,95.0,726.9],["mot0",0,42,385.7],["mot1",0,42,408.4],["his0",0,42,456.6],["his1",0,42,479.3],["hip0",0,42,530.3],["hip1",0,42,553.0],["tra0",0,42,632.4],["tra1",0,42,655.0],["dd",0,112.4,745.5],["dm",0,179.1,745.5],["dy",0,269.4,745.5],["pac2",1,83.3,192.7],["nasc2",1,455.3,192.7]];
+const SPN=['Endodontia','Periodontia','Ortodontia','Prótese','Implantodontia','Odontopediatria','Estomatologia / patologia oral','DTM / dor orofacial','Cirurgia e traumatologia bucomaxilofacial','Radiologia odontológica','Médico','Outro'],EXN=['Periapical','Interproximal','Panorâmica','Tomografia','Exames de sangue','Fotografias','Laudo','Outro'];
+const OF={exo:'orientacoes_pos_exodontia',cir:'orientacoes_pos_cirurgia_oral',res:'orientacoes_pos_restauracoes',rsa:'orientacoes_pos_restauracoes_sem_anestesia'};
+const AF={t:{n:'Termo de consentimento',h:()=>'<label>Procedimento<select id="x1"><option value="0">Modelo geral</option><option value="1">Exodontia</option><option value="2">Implante e enxertos</option><option value="3">Clareamento</option><option value="4">Restaurações e estética</option><option value="5">Cirurgias orais menores</option></select></label>'},
+c:{n:'Contrato de prestação de serviços',h:()=>'<div class="g"><label>Valor total (R$)<input id="x1" placeholder="1.835,00"></label><label>Pagamento<select id="x2"><option value="a">À vista (dinheiro ou Pix)</option><option value="e">Por etapa concluída</option><option value="c">Cartão de crédito parcelado</option></select></label><label>Parcelas (cartão)<input id="x3"></label><label>Prazo estimado (meses)<input id="x4"></label><label>Cobrança de falta não justificada<select id="x5"><option value="n">Não se aplica</option><option value="s">Aplica-se</option></select></label></div><label>Procedimentos (até 4 linhas)<textarea id="x6" rows="3"></textarea></label>'},
+e:{n:'Encaminhamento completo',h:()=>'<div class="g"><label>Ao(À) Dr.(a)<input id="x1"></label><label>Clínica / serviço<input id="x2"></label><label>Telefone / e-mail do destinatário<input id="x3"></label><label>Especialidade<select id="x4">'+SPN.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select></label><label>Qual especialidade médica / outro<input id="x5"></label><label>Dente(s) / região<input id="x6"></label><label>Prioridade<select id="x7"><option value="0">Eletivo</option><option value="1">Prioritário</option><option value="2">Urgente</option></select></label><label>Solicito<select id="x8"><option value="0">Avaliação</option><option value="1">Tratamento</option><option value="2">Parecer</option></select></label></div><label>Motivo do encaminhamento<textarea id="x9" rows="2"></textarea></label><label>Histórico e achados clínicos<textarea id="x10" rows="2"></textarea></label><div class="g"><label>Hipótese diagnóstica<input id="x11"></label><label>CID-10<input id="x12"></label><label>Tratamento já realizado<input id="x13"></label><label>Medicações em uso<input id="x14"></label><label>Alergias (vazio = do cadastro)<input id="x15"></label><label>Condições sistêmicas<input id="x16"></label></div><b>Exames anexos</b><div class="chk">'+EXN.map((s,i)=>'<label><input type="checkbox" class="ea" value="'+i+'"> '+s+'</label>').join('')+'</div><div class="chk"><label><input type="checkbox" id="x17" checked> Solicitar contrarreferência</label></div>'},
+o:{n:'Orientações pós-operatórias',h:()=>'<div class="g"><label>Orientação<select id="x1"><option value="exo">Pós-exodontia</option><option value="cir">Pós-cirurgia oral</option><option value="res">Pós-restaurações</option><option value="rsa">Pós-restaurações (sem anestesia)</option></select></label><label>Retorno<input id="x2" placeholder="07/12/2026 às 9h"></label></div><label>Orientações adicionais<textarea id="x3" rows="3"></textarea></label>'}};
+const outTab=()=>(S.p.length?'<h2>Preencher automaticamente</h2><div class="g"><label>Paciente<select id="ap">'+S.p.map(q=>'<option value="'+q.id+'">'+esc(q.nome)+'</option>').join('')+'</select></label><label>Documento<select id="ad">'+Object.entries(AF).map(([k,v])=>'<option value="'+k+'">'+v.n+'</option>').join('')+'</select></label><label>Data<input type="date" id="ax" value="'+hoje()+'"></label><label>Prontuário nº<input id="apn"></label></div><div id="af"></div><button class="pri" id="ag">Gerar PDF preenchido</button><p class="aviso">Assinaturas e rubricas ficam em branco, para você assinar. Confira os dados antes de entregar.</p>':'')+outTab0();
+function quebra(f,t,tam,ws){const o=[];let l='';for(const w of String(t||'').replace(/\s+/g,' ').trim().split(' ')){if(!w)continue;const c=l?l+' '+w:w;if(!l||f.widthOfTextAtSize(c,tam)<=(ws[o.length]||999))l=c;else{o.push(l);l=w}}if(l)o.push(l);return o}
+async function auto(){const{PDFDocument:PD,StandardFonts:SF,rgb}=PDFLib,k=$('#ad').value,x=id=>$('#'+id)?.value||'',q=S.p.find(z=>z.id==$('#ap').value),[yy,mm,dd]=$('#ax').value.split('-');
+const V={pac:q.nome,pront:x('apn'),rg:q.rg,cpf:q.cpf,resp:q.resp,org:q.org,end:q.end,cid:q.cidade,uf:q.uf,cep:q.cep,idade:String(idade(q.nasc)),rnome:q.resp,rrg:q.rrg,rorg:'',rcpf:q.rcpf,dd,dm:ME[+mm-1],dy:yy.slice(2)};
+let arq,pgs,F,X={},nome;
+if(k=='t'){arq='termos_consentimento_por_procedimento';pgs=[+x('x1')];F=FM.t;nome='termo-consentimento'}
+if(k=='c'){const f=x('x2');arq='contrato_prestacao_servicos_odontologicos';pgs=[0,1,2];F=FM.c;nome='contrato';V.valor=x('x1');V.vavista=f=='a'?x('x1'):'';V.parc=f=='c'?x('x3'):'';V.prazo=x('x4');X={xavista:f=='a',xetapa:f=='e',xcartao:f=='c',xfsim:x('x5')=='s',xfnao:x('x5')!='s'}}
+if(k=='e'){arq='encaminhamento_odontologico_completo';pgs=[0,1];F=FM.e;nome='encaminhamento';const s=x('x4');
+Object.assign(V,{nasc:br(q.nasc),tel:q.tel,dest:x('x1'),cli:x('x2'),contato:x('x3'),dente:x('x6'),cid:x('x12'),medic:x('x14'),aler:x('x15')||q.alerg,cond:x('x16'),d1:dd,m1:mm,y1:yy,pac2:q.nome,nasc2:br(q.nasc)});
+V[s==10?'med':'outro']=s>=10?x('x5'):'';X={['sp'+s]:1,['pr'+x('x7')]:1,['so'+x('x8')]:1,cr:$('#x17').checked};document.querySelectorAll('.ea:checked').forEach(c=>X['ex'+c.value]=1)}
+if(k=='o'){const o=x('x1');arq=OF[o];pgs=[0,1];F=FM.o[o];nome='orientacoes';V.ret=x('x2');V.data=br($('#ax').value)}
+const src=await PD.load(await(await fetch('docs/'+arq+'.pdf')).arrayBuffer()),out=await PD.create(),fn=await out.embedFont(SF.Helvetica),fb=await out.embedFont(SF.HelveticaBold);
+(await out.copyPages(src,pgs)).forEach(g=>out.addPage(g));
+if(k=='c')quebra(fn,x('x6'),9.5,[490,490,490,490]).slice(0,4).forEach((l,i)=>V['proc'+i]=l);
+if(k=='e')[['mot','x9',510],['his','x10',510],['hip','x11',240],['tra','x13',240]].forEach(([a,id,w])=>quebra(fn,x(id),9,[w,w]).slice(0,2).forEach((l,i)=>V[a+i]=l));
+if(k=='o'){const l=quebra(fn,x('x3'),9,[305,470,470]);V.adic=l[0];V.adic2=l[1];V.adic3=l[2]}
+const cor=rgb(.04,.15,.25);
+F.forEach(([c,pg,px,py])=>{const i=pgs.indexOf(pg);if(i<0)return;const g=out.getPage(i),h=g.getHeight();
+if(c in X){if(X[c])g.drawText('X',{x:px,y:h-py,size:9,font:fb,color:cor})}else if(V[c])g.drawText(String(V[c]),{x:px,y:h-py,size:/^adic/.test(c)?9:9.5,font:fn,color:cor})});
+baixar(new Blob([await out.save()],{type:'application/pdf'}),nome+'-'+q.nome.split(' ')[0].toLowerCase()+'.pdf');
+S.h.push({p:q.id,t:AF[k].n,d:$('#ax').value});save()}
+function hist(){const l=S.h.filter(x=>x.p==$('#hp').value).reverse();$('#hl').innerHTML=l.map(x=>'<li><span>'+esc(x.t)+'</span><small>'+br(x.d)+'</small></li>').join('')||'<li>Nenhum documento gerado ainda.</li>'}
+function dc(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;document.querySelectorAll('#df textarea').forEach(a=>{const b=document.createElement('button');b.type='button';b.className='sec';b.textContent='Ditar';b.onclick=()=>{const r=new SR();r.lang='pt-BR';r.onresult=e=>{a.value+=(a.value?' ':'')+e.results[0][0].transcript};r.onend=()=>b.textContent='Ditar';b.textContent='Ouvindo…';r.start()};a.after(b)})}
+const baixar=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)};
+/* ---------- Documentos ---------- */
+const hh='<div class="g"><label>Das<input type="time" id="h1"></label><label>Às<input type="time" id="h2"></label>';
+const IMG=['Radiografia periapical','Radiografia interproximal (bite-wing)','Técnica de Clark','Radiografia panorâmica','Tomografia computadorizada (CBCT)'],SG=['Hemograma completo com plaquetas','TP / INR','TTPA','Tempo de sangramento','Glicemia de jejum','Hemoglobina glicada (HbA1c)','Ureia e creatinina','TGO (AST) e TGP (ALT)','VHS e PCR','Vitamina D (25-OH)','Anti-HIV, HBsAg, Anti-HBs, Anti-HCV'],
+ck=x=>`<label class="ck2"><input type="checkbox" class="ck" value="${esc(x)}"> ${esc(x)}</label>`;
+const F={get rec(){return '<div class="g"><label>Modelos salvos<select id="md"><option value="">—</option>'+S.m.map((m,i)=>'<option value="'+i+'">'+esc(m.n)+'</option>').join('')+'</select></label><div style="display:flex;gap:6px;align-items:center"><button type="button" class="sec" id="msv">Salvar como modelo</button><button type="button" class="sec" id="mdl">Excluir</button></div></div><label>Prescrição (medicamento, dose, posologia e quantidade)<textarea id="pr" rows="9"></textarea></label>'},
+get exm(){return '<div class="g"><div><b>Imagem</b><br>'+IMG.map(ck).join('')+'</div><div><b>Sangue</b><br>'+SG.map(ck).join('')+'</div></div><label>Indicação clínica / dente(s)<textarea id="ind" rows="2"></textarea></label>'},
+enc:'<label>À / AO (colega ou serviço)<input id="a1"></label><label>O paciente informa / apresenta<textarea id="a2" rows="2"></textarea></label><label>Encaminho para<textarea id="a3" rows="2"></textarea></label>',
+get atb(){return this.rec},
+atest:hh+'<label>Dias de repouso<input id="dias"></label></div><label>Observações<textarea id="ob" rows="3"></textarea></label>',
+decl:hh+'</div><label>Motivo<select id="mo"><option>Consulta odontológica</option><option>Procedimento odontológico</option><option>Acompanhamento familiar</option></select></label>'};
+const docTab=()=>S.p.length?`<h2>Gerar documento</h2><div class="g"><label>Paciente<select id="dp">${S.p.map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</select></label>
+<label>Documento<select id="dt"><option value="rec">Receituário comum</option><option value="atb">Receituário de antibióticos (2 vias)</option><option value="atest">Atestado</option><option value="decl">Declaração de comparecimento</option><option value="exm">Solicitação de exames</option><option value="enc">Encaminhamento</option></select></label>
+<label>Papel<select id="ly"><option value="0">Padrão (logo e rodapé)</option><option value="1">Timbrado mármore</option><option value="2">Timbrado marca d'água</option></select></label>
+<label>Data<input type="date" id="dd" value="${hoje()}"></label></div><div id="df"></div>
+<div class="chk"><label><input type="checkbox" id="cs" checked> Aplicar carimbo</label><label><input type="checkbox" id="cr"> Aplicar rubrica</label></div>
+<p class="aviso">Em receitas e atestados, confirme com o CRO-PB se a rubrica em imagem é aceita. Na dúvida, deixe a rubrica desmarcada e assine à mão.</p><button class="pri" id="gen">Gerar PDF</button>`
+:'<h2>Gerar documento</h2><p>Cadastre um paciente na aba <b>Pacientes</b> para começar.</p>';
+/* ---------- PDF ---------- */
+const NV=[10,37,64],GR=[91,102,112],IN=[27,31,35],LN=[138,147,155];
+const imgi=src=>new Promise(r=>{if(!src)return r(null);const i=new Image(),j=/\.jpg$/.test(src);i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);r({d:src.startsWith('data:')?src:c.toDataURL(j?'image/jpeg':'image/png',.9),w:i.width,h:i.height,f:j?'JPEG':'PNG'})}catch{r(null)}};i.onerror=()=>r(null);i.src=src});
+const txt=(d,s,x,y,o={})=>{d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(o.s||10);d.setTextColor(...(o.c||IN));d.text(String(s),x,y,o.a?{align:o.a}:undefined)};
+const lin=(d,x1,x2,y,c=LN)=>{d.setDrawColor(...c);d.setLineWidth(.25);d.line(x1,y,x2,y)};
+const fit=(d,im,x,y,w,h)=>{if(!im)return;const k=Math.min(w/im.w,h/im.h);d.addImage(im.d,im.f||'PNG',x+(w-im.w*k)/2,y+(h-im.h*k)/2,im.w*k,im.h*k)};
+function topo(d,L,titulo,via){if(G.m){G.ly==1?d.addImage(G.m.d,'JPEG',0,0,210,297):fit(d,G.m,40,82,130,130)}fit(d,L,74,8,62,20);txt(d,titulo,105,40,{b:1,s:13,c:NV,a:'center'});lin(d,96,114,43,GR);
+if(via){d.setFillColor(...NV);d.rect(146,34,50,6,'F');txt(d,via,171,38.2,{b:1,s:7.5,c:[255,255,255],a:'center'})}}
+function emit(d,y){d.setDrawColor(...LN);d.rect(14,y,182,24);const t=(s,x,yy)=>txt(d,s,x,yy,{s:9,b:1,c:NV});
+t('Nome:',18,y+7);txt(d,D.nome,30,y+7,{s:9.5});t('CRO:',128,y+7);txt(d,D.cro,138,y+7,{s:9.5});t('UF:',160,y+7);txt(d,D.uf,168,y+7,{s:9.5});
+t('Endereço:',18,y+14);txt(d,D.end,36,y+14,{s:9.5});t('Cidade:',18,y+21);txt(d,D.cid+' - '+D.uf,33,y+21,{s:9.5});t('Fone:',128,y+21);txt(d,D.fone,139,y+21,{s:9.5})}
+function pac(d,p,y,sexo){const i=idade(p.nasc);txt(d,'Paciente:',14,y,{b:1,s:9,c:NV});txt(d,p.nome,32,y,{s:10.5});lin(d,31,196,y+1.2);
+txt(d,'Idade:',14,y+9,{b:1,s:9,c:NV});txt(d,i!==''?i+' anos':'',27,y+9,{s:10.5});lin(d,26,60,y+10.2);
+if(sexo){txt(d,'Sexo:',66,y+9,{b:1,s:9,c:NV});txt(d,p.sexo||'',77,y+9,{s:10.5});lin(d,76,110,y+10.2)}}
+function rodape(d,data,im,usarSt,usarRu,yS){if(G.ly==2)lin(d,30,180,283,[201,207,213]);const[ds,dr]=im;if(usarSt)fit(d,ds,112,yS-26,80,24);if(usarRu)fit(d,dr,128,yS-18,38,17);
+lin(d,108,196,yS,NV);txt(d,D.nome+'  |  CRO-'+D.uf+' '+D.cro,152,yS+4.5,{b:1,s:8.5,c:NV,a:'center'});txt(d,'Cirurgião-Dentista',152,yS+8.5,{s:8,c:GR,a:'center'});
+txt(d,'Data: '+br(data),14,yS-2,{s:10.5});txt(d,D.end+', '+D.cid+' - '+D.uf+'   |   Tel.: '+D.fone,105,289,{s:7.5,c:GR,a:'center'})}
+function receita(d,L,p,pres,data,im,us,ur,via,atb){topo(d,L,'RECEITUÁRIO',via);emit(d,46);pac(d,p,82,1);txt(d,'Rx',14,106,{b:1,s:22,c:NV});
+const ls=d.splitTextToSize(pres||'',172);for(let k=0;k<14;k++){const y=116+k*9;lin(d,14,196,y,[201,207,213]);if(ls[k])txt(d,ls[k],16,y-1.8,{s:11})}
+if(atb)txt(d,'Receita de antimicrobiano: válida por 10 dias a partir da data de emissão. A farmácia retém a 2ª via e devolve a 1ª via ao paciente.',105,276,{s:7.3,c:GR,a:'center'});
+rodape(d,data,im,us,ur,264)}
+function corpo(d,L,p,titulo,frases,extra,data,im,us,ur){topo(d,L,titulo);d.setFont('helvetica','normal');d.setFontSize(12);d.setTextColor(...IN);
+const ls=d.splitTextToSize(frases,150),sp=ls.length>12?7.2:9;ls.forEach((l,k)=>d.text(l,30,92+k*sp));let y=92+ls.length*sp+8;
+if(extra){txt(d,extra[0],30,y,{b:1,s:10,c:NV});d.splitTextToSize(extra[1]||'',150).slice(0,4).forEach((l,k)=>txt(d,l,30,y+8+k*8,{s:11}))}
+rodape(d,data,im,us,ur,236)}
+function lista(d,L,p,it,ind,data,im,us,ur){topo(d,L,'SOLICITAÇÃO DE EXAMES');txt(d,'Solicito ao(à) paciente '+p.nome+':',20,92,{s:12});
+it.forEach((x,k)=>txt(d,'( X )  '+x,26,102+k*7.2,{s:11}));const y=106+it.length*7.2;
+if(ind){txt(d,'Indicação clínica / dente(s):',20,y,{b:1,s:10,c:NV});d.splitTextToSize(ind,170).slice(0,4).forEach((l,k)=>txt(d,l,20,y+7+k*7,{s:11}))}
+rodape(d,data,im,us,ur,252)}
+async function gerar(){const p=S.p.find(x=>x.id==$('#dp').value),t=$('#dt').value,dt=$('#dd').value,us=$('#cs').checked,ur=$('#cr').checked;
+const [L,st,ru]=await Promise.all([imgi('logo.png'),imgi(S.st),imgi(S.ru)]);G={ly:+$('#ly').value};G.m=await imgi([0,'marmore.jpg','marca-dagua.png'][G.ly]);const d=new jspdf.jsPDF({unit:'mm',format:'a4'}),v=id=>$('#'+id)?.value||'';
+const hr=v('h1')||v('h2')?'no período das '+(v('h1')||'____')+' às '+(v('h2')||'____')+' horas':'no período das ____ às ____ horas';
+if(t=='rec')receita(d,L,p,v('pr'),dt,[st,ru],us,ur,'',0);
+if(t=='atb'){receita(d,L,p,v('pr'),dt,[st,ru],us,ur,'1ª VIA  |  PACIENTE',1);d.addPage();receita(d,L,p,v('pr'),dt,[st,ru],us,ur,'2ª VIA  |  FARMÁCIA (RETIDA)',1)}
+if(t=='atest')corpo(d,L,p,'ATESTADO','Atesto para os devidos fins que '+p.nome+((p.rg||p.cpf||p.doc)?', documento '+(p.rg||p.cpf||p.doc):'')+', esteve sob tratamento neste consultório '+hr+' do dia '+br(dt)+', necessitando o mesmo de '+(v('dias')||'____')+' dia(s) de repouso.',['Observações:',v('ob')],dt,[st,ru],us,ur);
+if(t=='decl')corpo(d,L,p,'DECLARAÇÃO DE COMPARECIMENTO','Declaro que o(a) Sr.(a) '+p.nome+' esteve em meu consultório no dia '+br(dt)+', '+hr+', para realização de: '+v('mo')+'.',null,dt,[st,ru],us,ur);
+if(t=='enc')corpo(d,L,p,'ENCAMINHAMENTO DO(A) PACIENTE','À (AO): '+v('a1')+'\n\nPrezado(a) Dr.(a),\n\nEncaminho o(a) paciente '+p.nome+', que informa/apresenta: '+v('a2')+', para: '+v('a3')+'.\n\nÀ disposição para quaisquer esclarecimentos.\n\nAtenciosamente,',null,dt,[st,ru],us,ur);
+if(t=='exm')lista(d,L,p,[...document.querySelectorAll('.ck:checked')].map(x=>x.value),v('ind'),dt,[st,ru],us,ur);
+S.h.push({p:p.id,t:$('#dt').selectedOptions[0].text,d:dt});save();d.save(({exm:'solicitacao-exames',enc:'encaminhamento',rec:'receituario',atb:'receituario-antibioticos',atest:'atestado',decl:'declaracao'})[t]+'-'+p.nome.split(' ')[0].toLowerCase()+'.pdf')}
+render();
+</script></body></html>
