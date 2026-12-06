@@ -2,6 +2,7 @@ CONSULTÓRIO DIGITAL - Dr. Genézio Albuquerque
 ============================================
 Estrutura (mantenha exatamente assim, tudo na mesma pasta do repositório):
   index.html, logo.png, logo-branca.png, marmore.jpg, marca-dagua.png
+  lib/   (bibliotecas jsPDF e pdf-lib, para o app não depender de site externo)
   docs/  (pasta com os PDFs da aba "Outros documentos", usados também no preenchimento automático)
 
 COMO PUBLICAR NO GITHUB PAGES
@@ -13,7 +14,7 @@ COMO PUBLICAR NO GITHUB PAGES
 5. No tablet, abra o endereço e, em Configurações, envie seu carimbo e sua rubrica.
 
 PARA ATUALIZAR UMA VERSÃO JÁ PUBLICADA
-Envie de novo o index.html e a pasta docs (substituindo os arquivos). Os dados dos pacientes ficam
+Envie de novo o index.html, a pasta lib e a pasta docs (substituindo os arquivos). Os dados dos pacientes ficam
 no navegador do aparelho e não são apagados pela atualização do código. Exporte um backup antes.
 
 PREENCHIMENTO AUTOMÁTICO (aba "Outros documentos")
