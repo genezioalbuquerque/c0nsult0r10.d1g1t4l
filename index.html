@@ -44,6 +44,15 @@ input[type=checkbox]{width:20px;height:20px;padding:0}
 .aviso{background:var(--l);border-left:4px solid var(--n);padding:10px 12px;font-size:13px;color:var(--g);margin:14px 0 0}
 .list{list-style:none;padding:0;margin:0}.list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid var(--b)}.list li>span:last-child{white-space:nowrap;flex-shrink:0}
 .pv{max-height:90px;border:1px dashed var(--b);padding:4px;margin:6px 0;display:block;background:#fff}
+.oit{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.4fr) minmax(0,1fr) auto 40px;gap:8px;align-items:center;margin-bottom:8px}.oit .ck2{margin:0!important;font-size:13px!important}
+.oith{font-size:12px;color:var(--g);margin-bottom:4px}.ofe{grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,1fr) 40px}
+.x{width:40px;height:40px;border-radius:8px;border:1px solid var(--b);background:#fff;color:var(--g);font-size:20px;line-height:1}
+.oet{margin-top:16px}.oeh{display:flex;gap:16px;align-items:flex-start}.badge{flex:0 0 64px;height:64px;border-radius:8px;background:var(--n);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;letter-spacing:1px;font-weight:700}.badge b{font-size:24px;letter-spacing:0}.badge.g{background:var(--g)}
+.rl{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--l);font-size:14px}.rl.tot{border:0;padding-top:12px;font-size:16px;color:var(--n)}
+.tw{overflow-x:auto}.tb td[style*=right]{white-space:nowrap}@media (max-width:1400px){.marca{display:none}.busca{flex-basis:300px}}.tb{width:100%;border-collapse:collapse;font-size:14px}.tb th{text-align:left;font-size:12px;color:var(--g);font-weight:600;padding:8px;border-bottom:2px solid var(--b);white-space:nowrap}.tb td{padding:8px;border-bottom:1px solid var(--l)}.tb input,.tb select{width:100%;padding:9px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.kpi{background:#fff;border:1px solid var(--b);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}.kpi span{font-size:12px;letter-spacing:2px;color:var(--g);text-transform:uppercase}.kpi b{font-size:24px;color:var(--n)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--n);color:#fff;padding:12px 20px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;z-index:9}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){.oit,.ofe{grid-template-columns:1fr 1fr}.oith{display:none}}
 /* prévia A4 */
 .a4{position:relative;background:#fff center/cover no-repeat;border:1px solid var(--b);border-radius:6px;aspect-ratio:210/297;padding:8% 8%;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 20px rgba(10,37,64,.08);overflow:hidden}
 .a4 .wm{position:absolute;left:19%;top:28%;width:62%;opacity:.5}.a4>*:not(.wm){position:relative}
@@ -55,7 +64,7 @@ aside{max-width:none;flex-basis:100%;padding:8px 10px;display:flex;gap:6px;overf
 <header><img src="logo-branca.png" alt="Dr. Genézio Albuquerque"><span class="marca">CONSULTÓRIO DIGITAL</span>
 <label class="busca" style="margin-bottom:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9CFD5" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="bp" list="lp" placeholder="Buscar paciente…" aria-label="Buscar paciente" autocomplete="off"><datalist id="lp"></datalist></label>
 <span id="alg"></span>
-<nav id="nav"><button data-s="pac">Pacientes</button><button data-s="hist">Histórico</button><button data-s="cfg">Configurações</button></nav></header>
+<nav id="nav"><button data-s="orc">Orçamentos</button><button data-s="pac">Pacientes</button><button data-s="hist">Histórico</button><button data-s="cfg">Configurações</button></nav></header>
 <div class="wrap"><aside id="side"></aside><main id="m"></main></div>
 <script>
 const K='consultorio1',D={nome:'Dr. Genézio Albuquerque',cro:'8687',uf:'PB',end:'Rua Maria José Costa de Albuquerque, S/N, Centro',cid:'Olivedos',fone:'(83) 99421-5341'};
@@ -66,7 +75,8 @@ const hoje=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOStri
 const br=d=>d?d.split('-').reverse().join('/'):'____/____/______';
 const idade=n=>{if(!n)return'';const a=new Date(n),h=new Date();let i=h.getFullYear()-a.getFullYear();if(h<new Date(h.getFullYear(),a.getMonth(),a.getDate()))i--;return i};
 /* ---------- Navegação: barra superior + barra lateral de arquivos ---------- */
-const FL=[['EMITIR',[['rec','Receituário comum'],['atb','Receituário de antibiótico'],['atest','Atestado'],['decl','Declaração de comparecimento'],['exm','Solicitação de exames'],['enc','Encaminhamento (carta)']]],
+const FL=[['EMITIR',[['rec','Receituário comum'],['atb','Receituário de antibiótico'],['atest','Atestado'],['decl','Declaração de comparecimento'],['exm','Solicitação de exames'],['enc','Encaminhamento (carta)'],['rcb','Recibo'],['rel','Relatório odontológico'],['med','Avaliação médica pré-operatória']]],
+['TERMOS',[['recu','Termo de recusa de tratamento'],['img','Autorização de uso de imagem']]],
 ['PREENCHER AUTOMÁTICO',[['a-t','Termo de consentimento'],['a-c','Contrato'],['a-e','Encaminhamento completo'],['a-o','Orientações pós-operatórias']]],
 ['MODELOS EM PDF',[['m-prontuario_clinico_odontologico','Prontuário clínico'],['m-folha_avulsa_procedimentos_realizados','Folha de procedimentos'],['m-solicitacao_exames_imagem','Exames de imagem'],['m-solicitacao_exames_sangue','Exames de sangue'],['m-folder_clareamento_dental','Folder de clareamento'],['m-todos','Todos os modelos']]]];
 let cnt=0;const ARQ={};FL.forEach(([,l])=>l.forEach(a=>{a[2]=String(++cnt).padStart(2,'0');ARQ[a[0]]=a}));
@@ -75,7 +85,7 @@ const cur=()=>S.p.find(p=>p.id==S.cur)||null;
 function side(){if($('#side').firstChild){$('#side').querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',V0.s=='arq'&&V0.f==b.dataset.f));return}$('#side').innerHTML='<div class="gt">ARQUIVOS</div>'+FL.map(([g,l])=>'<div class="gs">'+g+'</div>'+l.map(([k,t,n])=>'<button class="it'+(V0.s=='arq'&&V0.f==k?' on':'')+'" data-f="'+k+'"><span class="n">'+n+'</span><span>'+t+'</span></button>').join('')).join('')}
 function topo2(){const q=cur();$('#lp').innerHTML=S.p.map(p=>'<option value="'+esc(p.nome)+'">').join('');$('#bp').value=q?q.nome:'';
 $('#alg').innerHTML=q&&q.alerg?'<span class="alg">ALERGIA: '+esc(q.alerg)+'</span>':'';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',V0.s==b.dataset.s))}
-function render(){side();topo2();$('#m').innerHTML=V0.s=='arq'?arqTab():{pac:pacTab,hist:histTab,cfg:cfgTab}[V0.s]();(V0.s=='arq'?bindArq:bind[V0.s])()}
+function render(){side();topo2();$('#m').innerHTML=V0.s=='arq'?arqTab():{orc:orcTab,pac:pacTab,hist:histTab,cfg:cfgTab}[V0.s]();(V0.s=='arq'?bindArq:V0.s=='orc'?bindOrc:bind[V0.s])()}
 $('#side').onclick=e=>{const b=e.target.closest('[data-f]');if(b){V0.s='arq';V0.f=S.f=b.dataset.f;save();render();if(innerWidth<760)$('#m').scrollIntoView()}};
 $('#nav').onclick=e=>{const b=e.target.closest('[data-s]');if(b){V0.s=b.dataset.s;render()}};
 $('#bp').onchange=()=>{const v=$('#bp').value.trim().toLowerCase(),q=S.p.find(p=>p.nome.toLowerCase()==v)||S.p.find(p=>p.nome.toLowerCase().includes(v));if(q&&v){S.cur=q.id;save()}render()};
@@ -90,7 +100,7 @@ if(!q)return cab(k,'')+semPac;
 if(k.startsWith('a-')){const a=k.slice(2);return cab(k,'<button class="pri" id="ag">Gerar PDF preenchido</button>')+'<div class="cols"><div class="card"><div class="g"><label>Data<input type="date" id="ax" value="'+hoje()+'"></label><label>Prontuário nº<input id="apn"></label></div><div id="af">'+AF[a].h()+'</div><p class="aviso">Paciente: <b>'+esc(q.nome)+'</b>. Assinaturas e rubricas ficam em branco, para você assinar. Confira os dados antes de entregar.</p></div></div>'}
 return cab(k,'<button class="out" id="imp">Imprimir</button><button class="pri" id="gen">Gerar PDF</button>')+'<div class="cols"><div class="card"><label>Data<input type="date" id="dd" value="'+hoje()+'" style="max-width:240px"></label><div style="font-size:13px;color:var(--g);margin-bottom:6px">Papel</div><div class="seg" id="seg">'+PAPEL.map((p,i)=>'<button data-ly="'+i+'"'+(i==V0.ly?' class="on"':'')+'>'+p+'</button>').join('')+'</div><div id="df">'+F[k]+'</div><div class="chk"><label><input type="checkbox" id="cs" checked> Aplicar carimbo</label><label><input type="checkbox" id="cr"> Aplicar rubrica</label></div><p class="aviso">Paciente: <b>'+esc(q.nome)+'</b>'+(q.nasc?' ('+idade(q.nasc)+' anos)':'')+'. Em receitas e atestados, confirme com o CRO-PB se a rubrica em imagem é aceita; na dúvida, deixe-a desmarcada e assine à mão.</p></div><div class="prev" id="pv">'+a4()+'</div></div>'}
 function bindArq(){const k=V0.f;if(k.startsWith('m-')||!cur())return;
-if(k.startsWith('a-')){$('#ag').onclick=auto;dc('#af');return}
+if(k.startsWith('a-')){$('#ag').onclick=auto;dc('#af');if(V0.pre&&k=='a-c'){$('#x1').value=V0.pre.valor;$('#x6').value=V0.pre.procs;$('#x2').value='a'}V0.pre=null;return}V0.pre=null;
 mb();dc('#df');$('#gen').onclick=()=>gerar(0);$('#imp').onclick=()=>gerar(1);
 $('#seg').onclick=e=>{const b=e.target.closest('[data-ly]');if(!b)return;V0.ly=S.ly=+b.dataset.ly;save();$('#seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));$('#pv').innerHTML=a4()}}
 const DESC={prontuario_clinico_odontologico:'7 páginas com odontograma. Preencha à mão no tablet, no aplicativo de anotações de PDF.',folha_avulsa_procedimentos_realizados:'Folha extra para registrar procedimentos realizados.',solicitacao_exames_imagem:'Modelo completo com odontograma FDI para impressão.',solicitacao_exames_sangue:'Modelo completo de exames laboratoriais para impressão.',folder_clareamento_dental:'Material explicativo para o paciente (2 páginas).'};
@@ -108,7 +118,7 @@ if(t.dataset.d&&confirm('Excluir este paciente?')){S.p=S.p.filter(x=>x.id!=t.dat
 hist(){const h=$('#hp');if(h){h.onchange=hist;hist()}},
 cfg(){$('#fs').onchange=e=>up(e,'st');$('#fr').onchange=e=>up(e,'ru');$('#m').onclick=e=>{if(e.target.dataset.x){S[e.target.dataset.x]=null;save();render()}};
 $('#ex').onclick=()=>baixar(new Blob([JSON.stringify(S)],{type:'application/json'}),'backup-consultorio-'+hoje()+'.json');
-$('#im').onchange=e=>{const r=new FileReader();r.onload=()=>{try{S=JSON.parse(r.result);S.m=S.m||[];S.h=S.h||[];save();alert('Backup importado.');render()}catch{alert('Arquivo inválido.')}};r.readAsText(e.target.files[0])}}};
+$('#im').onchange=e=>{const r=new FileReader();r.onload=()=>{try{S=JSON.parse(r.result);S.m=S.m||[];S.h=S.h||[];S.tp=S.tp||[];S.o=S.o||[];save();alert('Backup importado.');render()}catch{alert('Arquivo inválido.')}};r.readAsText(e.target.files[0])}}};
 /* ---------- Histórico ---------- */
 const histTab=()=>'<h1 style="margin-bottom:16px">Histórico</h1><div class="card">'+(S.p.length?'<label>Paciente<select id="hp">'+S.p.map(p=>'<option value="'+p.id+'"'+(p.id==S.cur?' selected':'')+'>'+esc(p.nome)+'</option>').join('')+'</select></label><ul class="list" id="hl"></ul>':'<p>Nenhum paciente cadastrado.</p>')+'</div>';
 function hist(){const l=S.h.filter(x=>x.p==$('#hp').value).reverse();$('#hl').innerHTML=l.map(x=>'<li><span>'+esc(x.t)+'</span><small>'+br(x.d)+'</small></li>').join('')||'<li>Nenhum documento gerado ainda.</li>'}
@@ -181,9 +191,9 @@ t('Endereço:',18,y+14);txt(d,D.end,36,y+14,{s:9.5});t('Cidade:',18,y+21);txt(d,
 function pac(d,p,y,sexo){const i=idade(p.nasc);txt(d,'Paciente:',14,y,{b:1,s:9,c:NV});txt(d,p.nome,32,y,{s:10.5});lin(d,31,196,y+1.2);
 txt(d,'Idade:',14,y+9,{b:1,s:9,c:NV});txt(d,i!==''?i+' anos':'',27,y+9,{s:10.5});lin(d,26,60,y+10.2);
 if(sexo){txt(d,'Sexo:',66,y+9,{b:1,s:9,c:NV});txt(d,p.sexo||'',77,y+9,{s:10.5});lin(d,76,110,y+10.2)}}
-function rodape(d,data,im,usarSt,usarRu,yS){if(G.ly==2)lin(d,30,180,283,[201,207,213]);const[ds,dr]=im;if(usarSt)fit(d,ds,112,yS-26,80,24);if(usarRu)fit(d,dr,128,yS-18,38,17);
+function rodape(d,data,im,usarSt,usarRu,yS,pacSig){if(G.ly==2)lin(d,30,180,283,[201,207,213]);const[ds,dr]=im;if(usarSt)fit(d,ds,112,yS-26,80,24);if(usarRu)fit(d,dr,128,yS-18,38,17);
 lin(d,108,196,yS,NV);txt(d,D.nome+'  |  CRO-'+D.uf+' '+D.cro,152,yS+4.5,{b:1,s:8.5,c:NV,a:'center'});txt(d,'Cirurgião-Dentista',152,yS+8.5,{s:8,c:GR,a:'center'});
-txt(d,'Data: '+br(data),14,yS-2,{s:10.5});txt(d,D.end+', '+D.cid+' - '+D.uf+'   |   Tel.: '+D.fone,105,289,{s:7.5,c:GR,a:'center'})}
+if(pacSig){lin(d,14,100,yS,NV);txt(d,pacSig,57,yS+4.5,{s:8,c:GR,a:'center'})}else txt(d,'Data: '+br(data),14,yS-2,{s:10.5});txt(d,D.end+', '+D.cid+' - '+D.uf+'   |   Tel.: '+D.fone,105,289,{s:7.5,c:GR,a:'center'})}
 function receita(d,L,p,pres,data,im,us,ur,via,atb){topo(d,L,'RECEITUÁRIO',via);d.setFont('helvetica','normal');d.setFontSize(G.ly?12:11);const ls=d.splitTextToSize(pres||'',G.ly?176:172);
 if(G.ly){pac(d,p,62,1);txt(d,'PRESCRIÇÃO',14,84,{b:1,s:10,c:NV});ls.slice(0,18).forEach((l,k)=>txt(d,l,14,94+k*8,{s:12}))}
 else{emit(d,46);pac(d,p,82,1);txt(d,'PRESCRIÇÃO',14,106,{b:1,s:11,c:NV});for(let k=0;k<14;k++){const y=116+k*9;lin(d,14,196,y,[201,207,213]);if(ls[k])txt(d,ls[k],16,y-1.8,{s:11})}}
@@ -205,7 +215,162 @@ if(t=='atb'){receita(d,L,p,v('pr'),dt,[st,ru],us,ur,'1ª VIA  |  PACIENTE',1);d.
 if(t=='atest')corpo(d,L,p,'ATESTADO','Atesto para os devidos fins que '+p.nome+((p.rg||p.cpf||p.doc)?', documento '+(p.rg||p.cpf||p.doc):'')+', esteve sob tratamento neste consultório '+hr+' do dia '+br(dt)+', necessitando '+(p.sexo=='Feminino'?'a mesma':p.sexo=='Masculino'?'o mesmo':'o(a) mesmo(a)')+' de '+(v('dias')||'____')+' dia(s) de repouso.',['Observações:',v('ob')],dt,[st,ru],us,ur);
 if(t=='decl')corpo(d,L,p,'DECLARAÇÃO DE COMPARECIMENTO','Declaro que '+(p.sexo=='Feminino'?'a Sra. ':p.sexo=='Masculino'?'o Sr. ':'o(a) Sr.(a) ')+p.nome+' esteve em meu consultório no dia '+br(dt)+', '+hr+', para realização de: '+v('mo')+'.',null,dt,[st,ru],us,ur);
 if(t=='enc')corpo(d,L,p,'ENCAMINHAMENTO DO(A) PACIENTE','À (AO): '+v('a1')+'\n\nPrezado(a) Dr.(a),\n\nEncaminho o(a) paciente '+p.nome+', que informa/apresenta: '+v('a2')+', para: '+v('a3')+'.\n\nÀ disposição para quaisquer esclarecimentos.\n\nAtenciosamente,',null,dt,[st,ru],us,ur);
+gerar2(d,L,p,t,dt,[st,ru],us,ur,v);
 if(t=='exm')lista(d,L,p,[...document.querySelectorAll('.ck:checked')].map(x=>x.value),v('ind'),dt,[st,ru],us,ur);
 S.h.push({p:p.id,t:ARQ[t][1],d:dt});save();if(w){d.autoPrint();w.location.href=d.output('bloburl');return}d.save(({exm:'solicitacao-exames',enc:'encaminhamento',rec:'receituario',atb:'receituario-antibioticos',atest:'atestado',decl:'declaracao'})[t]+'-'+p.nome.split(' ')[0].toLowerCase()+'.pdf')}
+/* ---------- Texto com **negrito** e quebra automática (jsPDF, mm) ---------- */
+function rich(d,t,x,y,w,o={}){const s=o.s||10,lh=o.lh||s*.47,c=o.c||IN,cb=o.cb||c;let yy=y;
+for(const par of String(t||'').split('\n')){const tk=[];par.split(/(\*\*[^*]+\*\*)/).forEach(seg=>{if(!seg)return;const b=/^\*\*.*\*\*$/.test(seg);(b?seg.slice(2,-2):seg).split(/(\s+)/).forEach(wd=>{if(wd)tk.push({w:wd,b})})});
+ let ln=[],lw=0;const fl=()=>{let xx=x;while(ln.length&&/^\s+$/.test(ln[ln.length-1].w))ln.pop();ln.forEach(k=>{d.setFont('helvetica',k.b?'bold':'normal');d.setFontSize(s);d.setTextColor(...(k.b?cb:c));d.text(k.w,xx,yy);xx+=d.getTextWidth(k.w)});yy+=lh;ln=[];lw=0};
+ for(const k of tk){d.setFont('helvetica',k.b?'bold':'normal');d.setFontSize(s);const ww=d.getTextWidth(k.w);if(/^\s+$/.test(k.w)){if(ln.length){ln.push(k);lw+=ww}continue}if(lw+ww>w&&ln.length)fl();ln.push(k);lw+=ww}
+ if(ln.length)fl();else if(!tk.length)yy+=lh*.6}return yy}
+function richH(d,t,w,o={}){const g=new jspdf.jsPDF({unit:'mm',format:'a4'});return rich(g,t,0,0,w,o)}
+const ext=d=>{if(!d)return'____ de ______________ de ______';const[a,m,dd]=d.split('-');return +dd+' de '+ME[+m-1]+' de '+a};
+const docId=p=>(p.rg?'RG '+p.rg:'')+(p.rg&&p.cpf?', ':'')+(p.cpf?'CPF '+p.cpf:'');
+/* documentos de texto corrido: termo de recusa, imagem, recibo, relatório, avaliação médica */
+function doc2(d,L,p,titulo,blocos,data,im,us,ur,pacSig){topo(d,L,titulo);let y=56;
+for(const b of blocos){if(b.lin){for(let k=0;k<b.lin;k++){lin(d,22,188,y+3,[201,207,213]);y+=8}y+=2;continue}
+ if(b.h){txt(d,b.h,22,y,{b:1,s:9.5,c:NV});y+=6;continue}
+ if(b.ck){b.ck.forEach(([on,t])=>{txt(d,on?'( X )':'(    )',24,y,{s:10.5,b:on});y=rich(d,t,36,y,152,{s:10.5,lh:5.4})+1});y+=2;continue}
+ y=rich(d,b.t,22,y,166,{s:b.s||11,lh:b.lh||5.9,cb:NV})+(b.gap??3)}
+if(pacSig)txt(d,D.cid+' - '+D.uf+', '+ext(data)+'.',22,Math.max(y+4,214),{s:10.5});
+rodape(d,data,im,us,ur,250,pacSig);return y}
+/* ---------- Novos documentos ---------- */
+const MEDQ=['Avaliação do risco cirúrgico','Controle da pressão arterial','Controle glicêmico','Conduta quanto a anticoagulantes ou antiagregantes (não suspender sem orientação médica)','Necessidade de profilaxia antibiótica','Liberação para anestesia local com vasoconstritor','Exames complementares que julgar necessários'];
+const IMGF=['Documentação clínica no prontuário','Planejamento e comunicação com outros profissionais envolvidos no meu tratamento','Ensino e eventos científicos, sem identificação do(a) paciente','Divulgação em redes sociais e site do consultório, conforme o Código de Ética Odontológica e as normas do CFO'];
+const ckl=(cls,arr,on=[])=>arr.map((x,i)=>'<label class="ck2"><input type="checkbox" class="'+cls+'" value="'+i+'"'+(on.includes(i)?' checked':'')+'> '+esc(x)+'</label>').join('');
+Object.defineProperties(F,Object.getOwnPropertyDescriptors({
+ get rcb(){const pre=V0.pre||{};return '<div class="g"><label>Valor recebido (R$)<input id="rv" inputmode="decimal" value="'+esc(pre.valor||'')+'"></label><label>Forma de pagamento<select id="rf"><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Transferência bancária</option></select></label><label>Pagador (se não for o paciente)<input id="rp"></label><label>CPF do pagador<input id="rc"></label></div><label>Referente a<textarea id="rr" rows="3">'+esc(pre.ref||'')+'</textarea></label><p class="aviso" style="margin-top:0">O valor por extenso e o seu CPF ficam em branco no recibo, para preencher à mão.</p>'},
+ rel:'<div class="g"><label>Finalidade (ex.: escola, trabalho, perícia)<input id="lf"></label><label>CID-10 (opcional)<input id="lc"></label></div><label>Relatório<textarea id="lt" rows="9"></textarea></label>',
+ med:'<div class="g"><label>Ao(À) Dr.(a) / especialidade<input id="mdst" placeholder="Clínico geral, cardiologista…"></label><label>Procedimento previsto<input id="mpr" placeholder="Exodontia do dente 38"></label></div><label>Condições relatadas pelo paciente<textarea id="mcd" rows="2"></textarea></label><label>Medicações em uso<input id="mmd"></label><b style="font-size:14px;color:var(--n)">Solicito parecer quanto a</b><div style="margin:6px 0 10px">'+ckl('mq',MEDQ,[0])+'</div>',
+ recu:'<label>Tratamento indicado<input id="ut" placeholder="Exodontia do dente 48"></label><label>Diagnóstico / motivo da indicação<input id="ud"></label><label>Riscos de não tratar, explicados ao paciente<textarea id="ur2" rows="3"></textarea></label><label>Alternativas oferecidas<input id="ua"></label><label>Motivo da recusa (opcional)<input id="um"></label>',
+ img:'<b style="font-size:14px;color:var(--n)">Finalidades autorizadas</b><div style="margin:6px 0 10px">'+ckl('if',IMGF,[0,1])+'</div>'}));
+Object.assign(TIT,{rcb:'RECIBO',rel:'RELATÓRIO ODONTOLÓGICO',med:'AVALIAÇÃO MÉDICA',recu:'TERMO DE RECUSA',img:'USO DE IMAGEM'});
+function gerar2(d,L,p,t,dt,im,us,ur,v){const sel=c=>[...document.querySelectorAll('.'+c)].map(x=>x.checked);const nm='**'+p.nome+'**'+(docId(p)?', '+docId(p):'');
+if(t=='rcb'){const val=v('rv')?'R$ '+fmt(num(v('rv'))):'R$ __________';doc2(d,L,p,'RECIBO',[{t:'**'+val+'**',s:14,gap:6},{t:'Recebi de '+(v('rp')?'**'+v('rp')+'**'+(v('rc')?', CPF '+v('rc'):'')+', responsável pelo(a) paciente '+p.nome:nm)+', a importância de **'+val+'** (__________________________________________________), referente a: '+(v('rr')||'tratamento odontológico')+'.'},{t:'Forma de pagamento: **'+v('rf')+'**.'},{t:'Para clareza, firmo o presente recibo, dando plena quitação do valor acima.',gap:8},{t:'Emitente: **'+D.nome+'**, Cirurgião-Dentista, CRO-'+D.uf+' '+D.cro+'. CPF: ______________________.',s:10},{t:D.end+', '+D.cid+' - '+D.uf+'.',s:10}],dt,im,us,ur)}
+if(t=='rel')doc2(d,L,p,'RELATÓRIO ODONTOLÓGICO',[{t:'Declaro, para fins de **'+(v('lf')||'comprovação')+'**, que o(a) paciente '+nm+' encontra-se sob meus cuidados odontológicos.',gap:5},{h:'RELATÓRIO'},{t:v('lt')||'',gap:5},...(v('lc')?[{t:'CID-10: **'+v('lc')+'**'}]:[])],dt,im,us,ur);
+if(t=='med'){const q=sel('mq');doc2(d,L,p,'SOLICITAÇÃO DE AVALIAÇÃO MÉDICA',[{t:'Ao(À) Dr.(a): **'+(v('mdst')||'________________________')+'**',gap:5},{t:'Solicito avaliação clínica do(a) paciente '+nm+(p.nasc?', '+idade(p.nasc)+' anos':'')+', que será submetido(a) a **'+(v('mpr')||'procedimento odontológico')+'**, em ambiente odontológico, sob anestesia local.'},...(v('mcd')?[{t:'Condições relatadas: '+v('mcd')}]:[]),...(v('mmd')?[{t:'Medicações em uso: '+v('mmd')}]:[]),...(p.alerg?[{t:'Alergias: **'+p.alerg+'**'}]:[]),{h:'SOLICITO PARECER QUANTO A'},{ck:MEDQ.map((x,i)=>[q[i],x]).filter(z=>z[0])},{t:'Peço a gentileza de devolver este documento com sua avaliação e conduta.',gap:5},{h:'PARECER MÉDICO'},{lin:4},{t:'Assinatura e carimbo do(a) médico(a): ______________________________',s:10}],dt,im,us,ur)}
+if(t=='recu')doc2(d,L,p,'TERMO DE RECUSA DE TRATAMENTO',[{t:'Eu, '+nm+(p.resp?', representado(a) por '+p.resp:'')+', declaro que fui informado(a) de forma clara pelo cirurgião-dentista **'+D.nome+'**, CRO-'+D.uf+' '+D.cro+', sobre:'},{t:'• Tratamento indicado: **'+(v('ut')||'________________')+'**'+(v('ud')?', em razão de '+v('ud'):'')+'.',gap:1.5},{t:'• Riscos de não realizar o tratamento: '+(v('ur2')||'________________')+'.',gap:1.5},{t:'• Alternativas oferecidas: '+(v('ua')||'________________')+'.',gap:4},{t:'Mesmo assim, por decisão livre e consciente, **recuso a realização do tratamento indicado neste momento**'+(v('um')?', pelo seguinte motivo: '+v('um'):'')+', assumindo a responsabilidade pelas consequências desta decisão. Fui orientado(a) de que posso rever esta decisão a qualquer momento e procurar atendimento caso surjam dor, inchaço ou outros sintomas.'}],dt,im,us,ur,'Paciente / responsável legal');
+if(t=='img'){const q=sel('if');doc2(d,L,p,'AUTORIZAÇÃO DE USO DE IMAGEM',[{t:'Eu, '+nm+(p.resp?', representado(a) por '+p.resp:'')+', autorizo o cirurgião-dentista **'+D.nome+'**, CRO-'+D.uf+' '+D.cro+', a registrar e utilizar, de forma gratuita, imagens do meu tratamento odontológico (fotografias, vídeos e exames de imagem), exclusivamente para as finalidades marcadas abaixo:'},{ck:IMGF.map((x,i)=>[q[i],x])},{t:'Estou ciente de que as imagens serão tratadas conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), de que meu nome não será divulgado sem autorização específica e de que posso revogar esta autorização a qualquer momento, por escrito, sem prejuízo do meu tratamento, ressalvado o que já tiver sido publicado.'}],dt,im,us,ur,'Paciente / responsável legal')}}
+/* ---------- Orçamentos (plano de tratamento) ---------- */
+S.tp=S.tp||[];S.o=S.o||[];
+const num=s=>{s=String(s??'').replace(/[^\d,.-]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0};
+const fmt=n=>(+n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const nrm=s=>String(s||'').trim().toLowerCase();
+const addD=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+(+n||0));return x.toISOString().slice(0,10)};
+const subT=e=>e.it.reduce((a,i)=>a+(i.inc?0:num(i.v)),0),totO=o=>o.et.reduce((a,e)=>a+subT(e),0),feT=o=>o.fe.reduce((a,f)=>a+num(f.v),0);
+const STS={rascunho:'Rascunho',enviado:'Enviado',aprovado:'Aprovado',recusado:'Recusado'};
+const novoO=()=>({id:Date.now().toString(36),p:S.cur,d:hoje(),val:30,st:'rascunho',intro:'Este planejamento foi pensado para você: o tratamento está organizado em etapas, por prioridade, respeitando a estrutura dos seus dentes e buscando um resultado natural e funcional.',ordem:'',et:[{t:'',s:'',b:'',it:[{n:'',dn:'',v:'',inc:false}]}],fe:[],pg:{av:true,et:false,ca:true,parc:''},obs:''});
+V0.os=V0.os||'ed';
+function orcTab(){const subs=[['ed',V0.e&&S.o.some(o=>o.id==V0.e.id)?'Editar orçamento':'Novo orçamento'],['ls','Orçamentos salvos ('+S.o.length+')'],['tp','Tabela de preços'],['mt','Métricas']];
+return '<div class="top"><div><div class="kick">ORÇAMENTOS</div><h1>'+(subs.find(s=>s[0]==V0.os)[1])+'</h1></div><div class="acoes">'+(V0.os=='ed'&&cur()?'<button class="out" data-a="imp">Imprimir</button><button class="out" data-a="salvar">Salvar</button><button class="pri" data-a="pdf">Gerar PDF</button>':'')+'</div></div><div class="seg" style="max-width:720px">'+subs.map(([k,t])=>'<button data-os="'+k+'"'+(k==V0.os?' class="on"':'')+'>'+t.replace(/ \(\d+\)/,'')+'</button>').join('')+'</div>'+({ed:edTab,ls:lsTab,tp:tpTab,mt:mtTab})[V0.os]()}
+/* editor */
+function edTab(){const q=cur();if(!q)return semPac;if(!V0.e||V0.e.p!=q.id)V0.e=novoO();const o=V0.e;
+const it=(e,i,j)=>{const x=e.it[j];return '<div class="oit"><input list="ltp" placeholder="Procedimento" data-k="et.'+i+'.it.'+j+'.n" value="'+esc(x.n)+'"><input placeholder="dente / região" data-k="et.'+i+'.it.'+j+'.dn" value="'+esc(x.dn)+'"><input inputmode="decimal" placeholder="0,00" data-k="et.'+i+'.it.'+j+'.v" value="'+esc(x.v)+'"'+(x.inc?' disabled':'')+'><label class="ck2" title="Sem custo"><input type="checkbox" data-k="et.'+i+'.it.'+j+'.inc"'+(x.inc?' checked':'')+'> Incluso</label><button class="x" data-a="delIt" data-i="'+i+'" data-j="'+j+'" aria-label="Remover procedimento">×</button></div>'};
+return '<datalist id="ltp">'+S.tp.map(t=>'<option value="'+esc(t.n)+'">'+(t.v?'R$ '+fmt(t.v):'')+'</option>').join('')+'</datalist>'
++'<div class="cols"><div class="card"><div class="g"><label>Paciente<input value="'+esc(q.nome)+'" disabled></label><label>Data do orçamento<input type="date" data-k="d" value="'+o.d+'"></label><label>Validade (dias)<input inputmode="numeric" data-k="val" value="'+o.val+'"></label><label>Situação<select data-k="st">'+Object.entries(STS).map(([k,t])=>'<option value="'+k+'"'+(o.st==k?' selected':'')+'>'+t+'</option>').join('')+'</select></label></div>'
++'<label>Texto de abertura (use **palavra** para negrito)<textarea rows="3" data-k="intro">'+esc(o.intro)+'</textarea></label><label>"Por que essa ordem?" (opcional)<textarea rows="3" data-k="ordem">'+esc(o.ordem)+'</textarea></label></div>'
++'<div class="prev oresumo"><div class="kick" style="margin-bottom:8px">RESUMO</div><div class="card" style="padding:16px">'+o.et.map((e,i)=>'<div class="rl"><span>Etapa '+(i+1)+(e.t?' · '+esc(e.t):'')+'</span><b id="st'+i+'">R$ '+fmt(subT(e))+'</b></div>').join('')+'<div class="rl tot"><span>Total planejado</span><b id="tt">R$ '+fmt(totO(o))+'</b></div>'+(o.fe.length?'<div class="rl"><span>Já realizado</span><b id="tf">R$ '+fmt(feT(o))+'</b></div>':'')+'<p style="font-size:12px;color:var(--g);margin:10px 0 0">Válido até '+br(addD(o.d,o.val))+'</p></div>'+(o.st=='aprovado'?'<button class="pri" style="width:100%;margin-top:12px" data-a="contrato">Gerar contrato</button><button class="out" style="width:100%;margin-top:8px" data-a="recibo">Gerar recibo</button>':'')+'</div></div>'
++o.et.map((e,i)=>'<div class="card oet"><div class="oeh"><span class="badge'+(i%2?' g':'')+'">ETAPA<b>'+(i+1)+'</b></span><div class="g" style="flex:1"><label>Título da etapa<input data-k="et.'+i+'.t" value="'+esc(e.t)+'" placeholder="Clareamento e preparo"></label><label>Observação (prazo, sessões…)<input data-k="et.'+i+'.s" value="'+esc(e.s)+'" placeholder="cerca de 3 semanas"></label></div>'+(o.et.length>1?'<button class="x" data-a="delEt" data-i="'+i+'" aria-label="Remover etapa">×</button>':'')+'</div>'
+ +'<div class="oit oith"><span>Procedimento</span><span>Dente / região</span><span>Valor (R$)</span><span></span><span></span></div>'+e.it.map((x,j)=>it(e,i,j)).join('')+'<button class="sec" style="margin:8px 0 0" data-a="addIt" data-i="'+i+'">+ Procedimento</button>'
+ +'<label style="margin-top:14px">Explicação para o paciente (um tópico por linha; vazio = lista automática dos procedimentos)<textarea rows="3" data-k="et.'+i+'.b">'+esc(e.b)+'</textarea></label><div style="text-align:right;font-weight:700;color:var(--n)">Subtotal: <span id="sb'+i+'">R$ '+fmt(subT(e))+'</span></div></div>').join('')
++'<button class="out" style="margin:16px 0" data-a="addEt">+ Adicionar etapa</button>'
++'<div class="card"><h3 style="margin-top:0">Procedimentos já realizados</h3>'+o.fe.map((f,j)=>'<div class="oit ofe"><input placeholder="Procedimento" list="ltp" data-k="fe.'+j+'.n" value="'+esc(f.n)+'"><input placeholder="Descrição para o paciente" data-k="fe.'+j+'.x" value="'+esc(f.x)+'"><input inputmode="decimal" placeholder="0,00" data-k="fe.'+j+'.v" value="'+esc(f.v)+'"><button class="x" data-a="delFe" data-j="'+j+'" aria-label="Remover">×</button></div>').join('')+'<button class="sec" style="margin:8px 0 0" data-a="addFe">+ Já realizado</button>'
++'<h3>Formas de pagamento</h3><div class="chk"><label><input type="checkbox" data-k="pg.av"'+(o.pg.av?' checked':'')+'> À vista (dinheiro ou Pix)</label><label><input type="checkbox" data-k="pg.et"'+(o.pg.et?' checked':'')+'> Por etapa concluída</label><label><input type="checkbox" data-k="pg.ca"'+(o.pg.ca?' checked':'')+'> Cartão de crédito parcelado</label><label>em até<input data-k="pg.parc" value="'+esc(o.pg.parc)+'" style="width:70px" inputmode="numeric"> x</label></div>'
++'<label style="margin-top:12px">Observações (uma por linha)<textarea rows="4" data-k="obs">'+esc(o.obs)+'</textarea></label><p class="aviso">Os valores sugeridos vêm da Tabela de preços; ajuste conforme a complexidade e o tempo clínico. Os dados ficam só neste aparelho.</p></div>'}
+const getK=(o,k)=>k.split('.').reduce((a,b)=>a?.[b],o);
+const setK=(o,k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((a,b)=>a[b],o)[l]=v};
+function totais(){const o=V0.e;o.et.forEach((e,i)=>{const s='R$ '+fmt(subT(e));$('#sb'+i)&&($('#sb'+i).textContent=s);$('#st'+i)&&($('#st'+i).textContent=s)});$('#tt')&&($('#tt').textContent='R$ '+fmt(totO(o)));$('#tf')&&($('#tf').textContent='R$ '+fmt(feT(o)))}
+function salvarO(silencio){const o=V0.e,i=S.o.findIndex(x=>x.id==o.id);const c=JSON.parse(JSON.stringify(o));if(i<0)S.o.push(c);else S.o[i]=c;save();if(!silencio)aviso('Orçamento salvo.')}
+function aviso(t){let a=$('#toast');if(!a){a=document.createElement('div');a.id='toast';document.body.append(a)}a.textContent=t;a.className='on';clearTimeout(a._t);a._t=setTimeout(()=>a.className='',2200)}
+/* lista */
+function lsTab(){const so=V0.so&&cur(),l=S.o.filter(o=>!so||o.p==S.cur).slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id));
+return '<div class="card">'+(cur()?'<div class="chk" style="margin:0 0 10px"><label><input type="checkbox" id="so"'+(so?' checked':'')+'> Só do paciente atual</label></div>':'')+'<div class="tw"><table class="tb"><thead><tr><th>Paciente</th><th>Data</th><th style="text-align:right">Total</th><th>Situação</th><th></th></tr></thead><tbody>'+(l.map(o=>{const p=S.p.find(x=>x.id==o.p);return '<tr><td>'+esc(p?p.nome:'(paciente excluído)')+'</td><td>'+br(o.d)+'</td><td style="text-align:right">R$ '+fmt(totO(o))+'</td><td><select data-st="'+o.id+'">'+Object.entries(STS).map(([k,t])=>'<option value="'+k+'"'+(o.st==k?' selected':'')+'>'+t+'</option>').join('')+'</select></td><td style="white-space:nowrap"><button class="sec" data-ab="'+o.id+'">Abrir</button><button class="sec" data-du="'+o.id+'">Duplicar</button><button class="sec" data-ex="'+o.id+'">Excluir</button></td></tr>'}).join('')||'<tr><td colspan="5">Nenhum orçamento salvo ainda.</td></tr>')+'</tbody></table></div></div>'}
+/* tabela de preços */
+const CATS=['Prevenção e diagnóstico','Radiografias e exames','Dentística e estética','Clareamento','Cirurgia','Outros'];
+function tpTab(){return '<div class="card"><p style="margin-top:0;color:var(--g);font-size:14px">Valores de referência (médios). No orçamento, o valor entra sugerido e você ajusta caso a caso.</p><div class="tw"><table class="tb"><thead><tr><th>Procedimento</th><th>Categoria</th><th>Valor de referência (R$)</th><th>Tempo clínico (min)</th><th></th></tr></thead><tbody>'
++S.tp.map((t,i)=>'<tr><td><input data-tp="'+i+'.n" value="'+esc(t.n)+'"></td><td><select data-tp="'+i+'.c">'+CATS.map(c=>'<option'+(t.c==c?' selected':'')+'>'+c+'</option>').join('')+'</select></td><td><input inputmode="decimal" data-tp="'+i+'.v" value="'+(t.v?fmt(t.v):'')+'" style="max-width:130px"></td><td><input inputmode="numeric" data-tp="'+i+'.t" value="'+esc(t.t||'')+'" style="max-width:90px"></td><td><button class="x" data-dtp="'+i+'" aria-label="Remover">×</button></td></tr>').join('')
++'</tbody></table></div><div class="acoes" style="margin-top:14px"><button class="pri" data-a="addTp">+ Procedimento</button><button class="out" data-a="expTp">Exportar tabela</button><label class="out" style="display:inline-flex;align-items:center;margin:0;color:var(--n);font-size:16px;cursor:pointer">Importar tabela<input type="file" id="itp" accept=".json" style="display:none"></label></div></div>'}
+/* métricas */
+function mtTab(){const g={};S.o.forEach(o=>o.et.forEach(e=>e.it.forEach(i=>{if(!i.n||i.inc)return;const k=nrm(i.n);(g[k]=g[k]||{n:i.n,all:[],ok:[]}).all.push(num(i.v));if(o.st=='aprovado')g[k].ok.push(num(i.v))})));
+S.tp.forEach(t=>{const k=nrm(t.n);if(k)(g[k]=g[k]||{n:t.n,all:[],ok:[]}).ref=t});
+const m=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,rows=Object.values(g).sort((a,b)=>b.all.length-a.all.length||a.n.localeCompare(b.n));
+const tot=S.o.reduce((a,o)=>a+totO(o),0),ap=S.o.filter(o=>o.st=='aprovado'),dec=S.o.filter(o=>o.st=='aprovado'||o.st=='recusado');
+const kpi=(t,v)=>'<div class="kpi"><span>'+t+'</span><b>'+v+'</b></div>';
+return '<div class="kpis">'+kpi('Orçamentos',S.o.length)+kpi('Total orçado','R$ '+fmt(tot))+kpi('Total aprovado','R$ '+fmt(ap.reduce((a,o)=>a+totO(o),0)))+kpi('Aprovação',dec.length?Math.round(ap.length/dec.length*100)+'%':'—')+'</div>'
++'<div class="card" style="margin-top:20px"><div class="tw"><table class="tb"><thead><tr><th>Procedimento</th><th style="text-align:right">Referência</th><th style="text-align:right">Média orçada</th><th style="text-align:right">Média aprovada</th><th style="text-align:right">Mín – máx</th><th style="text-align:right">Vezes</th><th></th></tr></thead><tbody>'
++(rows.map(r=>{const ma=m(r.all),mo=m(r.ok);return '<tr><td>'+esc(r.n)+'</td><td style="text-align:right">'+(r.ref&&r.ref.v?'R$ '+fmt(r.ref.v):'—')+'</td><td style="text-align:right">'+(ma!=null?'R$ '+fmt(ma):'—')+'</td><td style="text-align:right">'+(mo!=null?'R$ '+fmt(mo):'—')+'</td><td style="text-align:right">'+(r.all.length?'R$ '+fmt(Math.min(...r.all))+' – '+fmt(Math.max(...r.all)):'—')+'</td><td style="text-align:right">'+r.all.length+'</td><td>'+((mo??ma)!=null?'<button class="sec" data-ur="'+esc(r.n)+'" data-uv="'+(mo??ma)+'">Usar como referência</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="7">Salve orçamentos para ver as médias.</td></tr>')+'</tbody></table></div><p class="aviso">Média orçada considera todos os orçamentos salvos; média aprovada, só os marcados como aprovados. Itens "incluso" não entram na conta.</p></div>'}
+function bindOrc(){const m=$('#m');
+m.onclick=async e=>{const t=e.target.closest('button,[data-os]');if(!t)return;const o=V0.e,a=t.dataset.a,i=+t.dataset.i,j=+t.dataset.j;
+ if(t.dataset.os){V0.os=t.dataset.os;return render()}
+ if(a=='addEt'){o.et.push({t:'',s:'',b:'',it:[{n:'',dn:'',v:'',inc:false}]});return render()}
+ if(a=='delEt'&&confirm('Remover esta etapa?')){o.et.splice(i,1);return render()}
+ if(a=='addIt'){o.et[i].it.push({n:'',dn:'',v:'',inc:false});return render()}
+ if(a=='delIt'){o.et[i].it.splice(j,1);if(!o.et[i].it.length)o.et[i].it.push({n:'',dn:'',v:'',inc:false});return render()}
+ if(a=='addFe'){o.fe.push({n:'',x:'',v:''});return render()}
+ if(a=='delFe'){o.fe.splice(j,1);return render()}
+ if(a=='salvar'){salvarO();return render()}
+ if(a=='pdf'||a=='imp'){const w=a=='imp'?window.open('','_blank'):null;salvarO(1);return orcPDF(o,cur(),w)}
+ if(a=='contrato'||a=='recibo'){const ps=o.et.flatMap(e=>e.it.filter(x=>x.n).map(x=>x.n+(x.dn?' ('+x.dn+')':''))).join('; ');V0.pre={valor:fmt(totO(o)),procs:ps,ref:ps};V0.s='arq';V0.f=a=='contrato'?'a-c':'rcb';return render()}
+ if(a=='addTp'){S.tp.push({n:'',c:CATS[0],v:0,t:''});save();return render()}
+ if(a=='expTp')return baixar(new Blob([JSON.stringify(S.tp,null,1)],{type:'application/json'}),'tabela-precos-'+hoje()+'.json');
+ if(t.dataset.dtp&&confirm('Remover este procedimento da tabela?')){S.tp.splice(+t.dataset.dtp,1);save();return render()}
+ if(t.dataset.ab){V0.e=JSON.parse(JSON.stringify(S.o.find(x=>x.id==t.dataset.ab)));S.cur=V0.e.p;save();V0.os='ed';return render()}
+ if(t.dataset.du){const c=JSON.parse(JSON.stringify(S.o.find(x=>x.id==t.dataset.du)));c.id=Date.now().toString(36);c.d=hoje();c.st='rascunho';c.p=S.cur||c.p;V0.e=c;V0.os='ed';return render()}
+ if(t.dataset.ex&&confirm('Excluir este orçamento?')){S.o=S.o.filter(x=>x.id!=t.dataset.ex);if(V0.e&&V0.e.id==t.dataset.ex)V0.e=null;save();return render()}
+ if(t.dataset.ur){const k=nrm(t.dataset.ur),r=S.tp.find(x=>nrm(x.n)==k),v=Math.round(+t.dataset.uv*100)/100;if(r)r.v=v;else S.tp.push({n:t.dataset.ur,c:CATS[5],v,t:''});save();aviso('Referência atualizada.');return render()}};
+m.oninput=e=>{const k=e.target.dataset.k;if(k&&V0.e){setK(V0.e,k,e.target.type=='checkbox'?e.target.checked:e.target.value);if(/\.(v|inc)$/.test(k))totais()}
+ const tp=e.target.dataset.tp;if(tp){const[i,f]=tp.split('.');S.tp[i][f]=f=='v'?num(e.target.value):e.target.value;save()}};
+m.onchange=e=>{const t=e.target,k=t.dataset.k;
+ if(k&&/\.n$/.test(k)){const r=S.tp.find(x=>nrm(x.n)==nrm(t.value)),vk=k.replace(/n$/,'v');if(r&&r.v&&!num(getK(V0.e,vk))){setK(V0.e,vk,fmt(r.v));render()}}
+ if(k&&/\.inc$/.test(k)||k=='st'||k=='val'||k=='d')render();
+ if(t.dataset.st){S.o.find(x=>x.id==t.dataset.st).st=t.value;save()}
+ if(t.id=='so'){V0.so=t.checked;render()}
+ if(t.id=='itp'){const r=new FileReader();r.onload=()=>{try{const a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;S.tp=a.map(x=>({n:x.n||'',c:x.c||CATS[5],v:num(x.v),t:x.t||''}));save();aviso('Tabela importada.');render()}catch{alert('Arquivo inválido.')}};r.readAsText(t.files[0])}}}
+/* PDF do plano de tratamento */
+async function orcPDF(o,p,w){const[LB,FT]=await Promise.all([imgi('logo-branca.png'),imgi('foto.png')]);const d=new jspdf.jsPDF({unit:'mm',format:'a4'});
+const WH=[255,255,255],LT=[236,239,242],BD=[201,207,213],CL=[201,207,213],X0=16,X1=194,W=X1-X0;let y;
+const T=(s,x,yy,op={})=>txt(d,s,x,yy,op),box=(x,yy,w,h,c)=>{d.setFillColor(...c);d.rect(x,yy,w,h,'F')};
+const cab=()=>{box(0,0,210,20,NV);box(0,20,210,2,GR);fit(d,LB,X0,3,42,14);T('Plano de Tratamento  |  '+p.nome,X1,12,{b:1,s:8.5,c:WH,a:'right'});y=32};
+const nova=()=>{d.addPage();cab()},need=h=>{if(y+h>280)nova()};
+const titulo=t=>{need(16);T(t,X0,y+5,{b:1,s:13,c:NV});y+=10};
+// capa
+box(0,0,210,66,NV);d.setDrawColor(30,61,92);d.setLineWidth(.35);[18,30,42].forEach(r=>d.circle(192,22,r,'S'));box(0,66,210,2.6,GR);
+fit(d,LB,X0,8,60,20);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(...CL);d.text('PLANEJAMENTO PERSONALIZADO',X0,37,{charSpace:1.1});
+T('Plano de Tratamento',X0,49,{b:1,s:24,c:WH});T('Um sorriso mais harmônico, natural e bem planejado, etapa por etapa',X0,57,{s:9.5,c:CL});
+d.setDrawColor(...BD);d.setLineWidth(.3);d.rect(X0,76,W,17);d.line(95,76,95,93);d.line(146,76,146,93);
+[[X0,'PACIENTE',p.nome],[95,'DATA DO ORÇAMENTO',br(o.d)],[146,'VÁLIDO ATÉ',br(addD(o.d,o.val))]].forEach(([x,l,v],k)=>{T(l,x+3,81.5,{s:6.5,c:GR});let s=9.5;d.setFont('helvetica','bold');d.setFontSize(s);while(k==0&&d.getTextWidth(v)>73&&s>7){s-=.5;d.setFontSize(s)}T(v,x+3,88,{b:1,s,c:NV})});
+y=rich(d,o.intro,X0,101,W,{s:9,lh:4.5,c:GR,cb:IN})+3;
+if(o.ordem.trim()){const h=richH(d,o.ordem,W-10,{s:8.5,lh:4.3})+15;need(h);box(X0,y,W,h,NV);box(X0,y,1.4,h,GR);T('Por que essa ordem?',X0+6,y+7,{b:1,s:10.5,c:WH});rich(d,o.ordem,X0+6,y+12.5,W-10,{s:8.5,lh:4.3,c:WH,cb:WH});y+=h+5}
+const bul=e=>(e.b.trim()?e.b.split('\n').filter(l=>l.trim()):e.it.filter(i=>i.n).map(i=>'**'+i.n+'**'+(i.dn?', '+i.dn:'')+(i.inc?' (sem custo adicional)':'')+'.'));
+o.et.forEach((e,i)=>{const bs=bul(e);let hb=0;bs.forEach(b=>hb+=richH(d,b,143,{s:7.8,lh:3.9})+.8);const h=Math.max(24,hb+13);need(h);
+ box(X0,y,22,h,i%2?GR:NV);box(X0+22,y,W-22,h,LT);T('ETAPA',X0+11,y+h/2-3.5,{b:1,s:6.5,c:WH,a:'center'});T(String(i+1),X0+11,y+h/2+5,{b:1,s:20,c:WH,a:'center'});
+ const tt=e.t||'Etapa '+(i+1);T(tt,X0+27,y+7,{b:1,s:10.5,c:NV});if(e.s){d.setFont('helvetica','bold');d.setFontSize(10.5);T(e.s,X0+27+d.getTextWidth(tt)+2,y+7,{s:7.5,c:GR})}
+ let yy=y+12.5;bs.forEach(b=>{T('•',X0+27,yy,{s:7.8,c:GR});yy=rich(d,b.replace(/^[•\-]\s*/,''),X0+30,yy,143,{s:7.8,lh:3.9,c:GR,cb:IN})+.8});y+=h+3.5});
+// investimento
+nova();titulo('Investimento');box(X0,y,W,7,NV);T('Procedimento',X0+3,y+4.7,{b:1,s:7.5,c:WH});T('Valor',X1-3,y+4.7,{b:1,s:7.5,c:WH,a:'right'});y+=7;
+o.et.forEach((e,i)=>{need(15);box(X0,y,W,7.5,LT);T('Etapa '+(i+1)+(e.t?' | '+e.t:''),X0+3,y+5,{b:1,s:7.5,c:NV});T('Subtotal R$ '+fmt(subT(e)),X1-3,y+5,{b:1,s:7.5,c:NV,a:'right'});y+=7.5;
+ e.it.filter(x=>x.n).forEach(x=>{need(7.5);T(x.n+(x.dn?', '+x.dn:''),X0+3,y+5,{s:7.5,c:GR});T(x.inc?'Incluso':'R$ '+fmt(num(x.v)),X1-3,y+5,{s:7.5,c:GR,a:'right'});lin(d,X0,X1,y+7.5,BD);y+=7.5})});
+need(20);y+=2;box(X0,y,W,16,NV);box(X0,y+16,W,.8,GR);T('Total dos procedimentos planejados',X0+6,y+9.5,{s:9,c:WH});T('R$ '+fmt(totO(o)),X1-5,y+11,{b:1,s:20,c:WH,a:'right'});y+=25;
+// já realizado
+const fe=o.fe.filter(f=>f.n);if(fe.length){titulo(fe.length>1?'Procedimentos já realizados':'Procedimento já realizado');
+ fe.forEach(f=>{const h=Math.max(14,(f.x?richH(d,f.x,120,{s:7.8,lh:3.9}):0)+10);need(h);box(X0,y,W,h,LT);box(X0,y,1.4,h,GR);T(f.n,X0+5,y+6,{b:1,s:7.8,c:IN});if(f.x)rich(d,f.x,X0+5,y+10,120,{s:7.8,lh:3.9,c:GR});T('R$ '+fmt(num(f.v)),X1-8,y+h/2+1.5,{b:1,s:11,c:NV,a:'right'});y+=h+3});
+ need(8);rich(d,'Total de referência, somando o que já foi realizado: **R$ '+fmt(totO(o)+feT(o))+'**.',X0,y+3,W,{s:8,c:GR,cb:NV});y+=10}
+// pagamento
+const PG=[['av','À vista','Em **dinheiro ou Pix**, com o pagamento do valor total do tratamento.'],['et','Por etapa','**Pagamento por etapa concluída**, conforme o andamento do tratamento.'],['ca','Cartão de crédito','**Parcelado'+(o.pg.parc?' em até '+o.pg.parc+'x':'')+'**, com os juros das parcelas por conta do(a) paciente.']].filter(x=>o.pg[x[0]]);
+if(PG.length){const gw=(W-8*(PG.length-1))/PG.length,h=Math.max(...PG.map(x=>richH(d,x[2],gw-8,{s:7.8,lh:3.9})))+16;titulo('Formas de pagamento');need(h);
+ PG.forEach(([,t,x],k)=>{const xx=X0+k*(gw+8);box(xx,y,gw,h,NV);box(xx,y,gw,1,GR);T(t,xx+4,y+8,{b:1,s:10,c:WH});rich(d,x,xx+4,y+13.5,gw-8,{s:7.8,lh:3.9,c:WH,cb:WH})});y+=h+6}
+// validade
+titulo('Validade e observações');const vt='**Orçamento válido por '+o.val+' dias**, de '+br(o.d)+' até '+br(addD(o.d,o.val))+'.\n'+o.obs.split('\n').filter(l=>l.trim()).map(l=>'• '+l.replace(/^[•\-]\s*/,'')).join('\n');
+const hv=richH(d,vt,W-10,{s:7.8,lh:4.1})+7;need(hv);box(X0,y,W,hv,LT);box(X0,y,1.4,hv,NV);rich(d,vt,X0+6,y+6,W-10,{s:7.8,lh:4.1,c:GR,cb:NV});y+=hv+10;
+need(14);T('De acordo:',X0,y,{s:8,c:GR});lin(d,X0+15,X0+95,y+.5,GR);T('Data: ____ / ____ / ________',120,y,{s:8,c:GR});T(p.nome,X0,y+5,{s:6.8,c:GR});y+=12;
+// fechamento com foto
+need(60);lin(d,X0,X1,y,NV);d.setLineWidth(.8);d.setDrawColor(...NV);d.line(X0,y,X1,y);box(X0,y+.4,W,57,LT);if(FT){const fw=50,fh=fw*FT.h/FT.w;d.addImage(FT.d,'PNG',X0+6,y+57.4-fh,fw,fh)}
+let yc=rich(d,'**Vamos cuidar do seu sorriso, passo a passo.**',80,y+13,110,{s:13,lh:6,c:NV,cb:NV})+2;yc=rich(d,'Cada etapa foi pensada para o seu caso, com cuidado, naturalidade e um resultado que combine com você. Estou à disposição para esclarecer qualquer dúvida.',80,yc,108,{s:8.5,lh:4.3,c:GR})+3;
+T(D.nome,80,yc,{b:1,s:8,c:NV});T('Cirurgião-Dentista | CRO-'+D.uf+' '+D.cro,80,yc+4.5,{s:8,c:GR});
+const n=d.getNumberOfPages();for(let k=1;k<=n;k++){d.setPage(k);box(0,286,210,11,NV);T(D.nome+'  |  Cirurgião-Dentista  |  CRO-'+D.uf+' '+D.cro,X0,292.5,{s:7,c:WH});T(k+' / '+n,X1,292.5,{s:7,c:WH,a:'right'})}
+S.h.push({p:p.id,t:'Orçamento (plano de tratamento)',d:o.d});save();const fn='plano-de-tratamento-'+p.nome.split(' ')[0].toLowerCase()+'-'+o.d+'.pdf';
+if(w){d.autoPrint();w.location.href=d.output('bloburl')}else d.save(fn)}
+
 render();
 </script></body></html>

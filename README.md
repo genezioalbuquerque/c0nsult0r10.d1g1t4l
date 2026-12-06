@@ -1,7 +1,7 @@
 CONSULTÓRIO DIGITAL - Dr. Genézio Albuquerque
 ============================================
 Estrutura (mantenha exatamente assim, tudo na mesma pasta do repositório):
-  index.html, logo.png, logo-branca.png, marmore.jpg, marca-dagua.png
+  index.html, logo.png, logo-branca.png, marmore.jpg, marca-dagua.png, foto.png (foto do orçamento)
   lib/   (bibliotecas jsPDF e pdf-lib, para o app não depender de site externo)
   docs/  (pasta com os PDFs da aba "Outros documentos", usados também no preenchimento automático)
 
