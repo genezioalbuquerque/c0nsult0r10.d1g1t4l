@@ -229,7 +229,7 @@ if(t=='decl')corpo(d,L,p,'DECLARAÇÃO DE COMPARECIMENTO','Declaro que '+(p.sexo
 if(t=='enc')corpo(d,L,p,'ENCAMINHAMENTO DO(A) PACIENTE','À (AO): '+v('a1')+'\n\nPrezado(a) Dr.(a),\n\nEncaminho o(a) paciente '+p.nome+', que informa/apresenta: '+v('a2')+', para: '+v('a3')+'.\n\nÀ disposição para quaisquer esclarecimentos.\n\nAtenciosamente,',null,dt,[st,ru],us,ur);
 gerar2(d,L,p,t,dt,[st,ru],us,ur,v);
 if(t=='exm')lista(d,L,p,[...document.querySelectorAll('.ck:checked')].map(x=>x.value),v('ind'),dt,[st,ru],us,ur);
-S.h.push({p:p.id,t:ARQ[t][1],d:dt});save();if(w){d.autoPrint();w.location.href=d.output('bloburl');return}d.save(({exm:'solicitacao-exames',enc:'encaminhamento',rec:'receituario',atb:'receituario-antibioticos',rce:'receita-controle-especial',atest:'atestado',decl:'declaracao'})[t]+'-'+p.nome.split(' ')[0].toLowerCase()+'.pdf')}
+S.h.push({p:p.id,t:ARQ[t][1],d:dt});save();if(w){d.autoPrint();w.location.href=d.output('bloburl');return}d.save(({exm:'solicitacao-exames',enc:'encaminhamento',rec:'receituario',atb:'receituario-antibioticos',rce:'receita-controle-especial',atest:'atestado',decl:'declaracao',rcb:'recibo',rel:'relatorio-odontologico',med:'avaliacao-medica',recu:'termo-recusa',img:'autorizacao-uso-imagem'})[t]+'-'+p.nome.split(' ')[0].toLowerCase()+'.pdf')}
 /* ---------- Texto com **negrito** e quebra automática (jsPDF, mm) ---------- */
 function rich(d,t,x,y,w,o={}){const s=o.s||10,lh=o.lh||s*.47,c=o.c||IN,cb=o.cb||c;let yy=y;
 for(const par of String(t||'').split('\n')){const tk=[];par.split(/(\*\*[^*]+\*\*)/).forEach(seg=>{if(!seg)return;const b=/^\*\*.*\*\*$/.test(seg);(b?seg.slice(2,-2):seg).split(/(\s+)/).forEach(wd=>{if(wd)tk.push({w:wd,b})})});
