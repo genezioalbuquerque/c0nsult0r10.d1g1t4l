@@ -180,11 +180,11 @@ atest:hh+'<label>Dias de repouso<input id="dias"></label></div><label>Observaç�
 decl:hh+'</div><label>Motivo<select id="mo"><option>Consulta odontológica</option><option>Procedimento odontológico</option><option>Acompanhamento familiar</option></select></label>'};
 /* ---------- PDF ---------- */
 const NV=[10,37,64],GR=[91,102,112],IN=[27,31,35],LN=[138,147,155];
-const imgi=src=>new Promise(r=>{if(!src)return r(null);const i=new Image(),j=/\.jpg$/.test(src);i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);r({d:src.startsWith('data:')?src:c.toDataURL(j?'image/jpeg':'image/png',.9),w:i.width,h:i.height,f:j?'JPEG':'PNG'})}catch{r(null)}};i.onerror=()=>r(null);i.src=src});
+const imgi=src=>new Promise(r=>{if(!src)return r(null);const i=new Image(),j=/\.jpg$/.test(src);i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);r({d:src.startsWith('data:')?src:c.toDataURL(j?'image/jpeg':'image/png',.9),w:i.width,h:i.height,f:j?'JPEG':'PNG',a:src.startsWith('data:')?undefined:src})}catch{r(null)}};i.onerror=()=>r(null);i.src=src});
 const txt=(d,s,x,y,o={})=>{d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(o.s||10);d.setTextColor(...(o.c||IN));d.text(String(s),x,y,o.a?{align:o.a}:undefined)};
 const lin=(d,x1,x2,y,c=LN)=>{d.setDrawColor(...c);d.setLineWidth(.25);d.line(x1,y,x2,y)};
-const fit=(d,im,x,y,w,h)=>{if(!im)return;const k=Math.min(w/im.w,h/im.h);d.addImage(im.d,im.f||'PNG',x+(w-im.w*k)/2,y+(h-im.h*k)/2,im.w*k,im.h*k)};
-function topo(d,L,titulo,via){if(G.m){G.ly==1?d.addImage(G.m.d,'JPEG',0,0,210,297):fit(d,G.m,40,82,130,130)}fit(d,L,74,8,62,20);txt(d,titulo,105,40,{b:1,s:13,c:NV,a:'center'});lin(d,96,114,43,GR);
+const fit=(d,im,x,y,w,h)=>{if(!im)return;const k=Math.min(w/im.w,h/im.h);d.addImage(im.d,im.f||'PNG',x+(w-im.w*k)/2,y+(h-im.h*k)/2,im.w*k,im.h*k,im.a,'FAST')};
+function topo(d,L,titulo,via){if(G.m){G.ly==1?d.addImage(G.m.d,'JPEG',0,0,210,297,'marmore','FAST'):fit(d,G.m,40,82,130,130)}fit(d,L,74,8,62,20);txt(d,titulo,105,40,{b:1,s:13,c:NV,a:'center'});lin(d,96,114,43,GR);
 if(via){d.setFillColor(...NV);d.rect(146,34,50,6,'F');txt(d,via,171,38.2,{b:1,s:7.5,c:[255,255,255],a:'center'})}}
 function emit(d,y){d.setDrawColor(...LN);d.rect(14,y,182,24);const t=(s,x,yy)=>txt(d,s,x,yy,{s:9,b:1,c:NV});
 t('Nome:',18,y+7);txt(d,D.nome,30,y+7,{s:9.5});t('CRO:',128,y+7);txt(d,D.cro,138,y+7,{s:9.5});t('UF:',160,y+7);txt(d,D.uf,168,y+7,{s:9.5});
